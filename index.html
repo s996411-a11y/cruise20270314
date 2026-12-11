@@ -769,6 +769,34 @@
   .install-help { display: none; background: #fffbeb; border-bottom: 2px solid #f59e0b; padding: 12px 14px; font-size: 0.95rem; color: #451a03; line-height: 1.7; }
   .install-help.show { display: block; }
 
+  /* ===== v17：船上樓層表 ===== */
+  .deck-list { border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; }
+  .dk-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); background: #fff; }
+  .dk-row:last-child { border-bottom: none; }
+  .dk-row.dk-food { background: #fff7ed; }
+  .dk-num { flex: 0 0 64px; display: flex; align-items: center; justify-content: center; gap: 1px; background: var(--navy); color: #fff; font-weight: 900; font-size: 1.25rem; }
+  .dk-num small { font-size: 0.72rem; font-weight: 700; margin-top: 6px; }
+  .dk-food .dk-num { background: #c2410c; }
+  .dk-items { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 9px; }
+  .dk-it { display: inline-flex; align-items: center; gap: 4px; font-size: 0.88rem; background: #f1f5f9; border-radius: 8px; padding: 4px 8px; }
+  .dk-it-food { background: #ffedd5; font-weight: 700; color: #7c2d12; }
+  .dk-free, .dk-paid, .dk-yc { font-style: normal; font-size: 0.7rem; font-weight: 800; border-radius: 5px; padding: 1px 5px; margin-left: 2px; }
+  .dk-free { background: #dcfce7; color: #166534; }
+  .dk-paid { background: #fee2e2; color: #991b1b; }
+  .dk-yc { background: #e0e7ff; color: #3730a3; }
+  .dk-legend { font-size: 0.84rem; color: #334155; margin: 0 0 8px; }
+
+  /* ===== v18：退稅說明卡 ===== */
+  .tax-card { border-radius: 14px; padding: 13px 14px; margin: 8px 0 14px; border: 2px solid #0369a1; background: #f0f9ff; color: #0c2a3d; }
+  .tax-card.kr { border-color: #0f766e; background: #f0fdfa; color: #042f2e; }
+  .tax-head { font-weight: 900; font-size: 1.06rem; margin-bottom: 6px; }
+  .tax-head span { display: block; font-size: 0.86rem; font-weight: 700; opacity: .75; }
+  .tax-one { background: #fff; border-radius: 10px; padding: 9px 11px; font-size: 1rem; line-height: 1.55; margin-bottom: 8px; }
+  .tax-steps { margin: 0 0 8px; padding-left: 22px; font-size: 0.94rem; line-height: 1.6; }
+  .tax-steps li { margin-bottom: 5px; }
+  .tax-warn { background: #fff7ed; border-radius: 10px; padding: 8px 11px; font-size: 0.9rem; line-height: 1.6; color: #7c2d12; }
+  .tax-ok { background: #ecfdf5; border-radius: 10px; padding: 8px 11px; font-size: 0.9rem; line-height: 1.6; color: #065f46; margin-bottom: 8px; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -914,9 +942,18 @@
     </div>
 
     <div class="card">
+      <h2>🛗 船上樓層表（找餐廳） <span class="badge teal">像電梯樓層表一樣看</span></h2>
+      <p class="tip-hint" style="margin:0 0 8px;"><b>你的主餐廳和用餐時段寫在房卡上</b>，照著房卡上的名字找下面的樓層就對了。電梯和樓梯分成前、中、後三區，搭到樓層後看牆上的指示牌。</p>
+      <div class="dk-legend"><i class="dk-free">免費</i> 包含在船票裡　<i class="dk-paid">付費</i> 要另外付錢（多半要預約）</div>
+      <div class="deck-list"><div class="dk-row"><div class="dk-num">19<small>樓</small></div><div class="dk-items"><span class="dk-it">🎢 水上滑水道・日光甲板</span></div></div><div class="dk-row dk-food"><div class="dk-num">18<small>樓</small></div><div class="dk-items"><span class="dk-it">🧸 兒童俱樂部（LEGO 等）</span><span class="dk-it dk-it-food">🍽️ 遊艇會專屬餐廳<i class="dk-yc">遊艇會</i></span></div></div><div class="dk-row"><div class="dk-num">16<small>樓</small></div><div class="dk-items"><span class="dk-it">🏊 戶外泳池 Horizon</span><span class="dk-it">🎳 保齡球・F1 模擬器・運動場<i class="dk-paid">付費</i></span></div></div><div class="dk-row dk-food"><div class="dk-num">15<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 市集自助餐廳 Marketplace Buffet<i class="dk-free">免費</i></span><span class="dk-it">🏊 主泳池 Atmosphere</span></div></div><div class="dk-row"><div class="dk-num">8–14<small>樓</small></div><div class="dk-items"><span class="dk-it">🛏️ 客房</span></div></div><div class="dk-row dk-food"><div class="dk-num">7<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ Butcher's Cut 牛排館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍽️ Kaito 鐵板燒・壽司吧<i class="dk-paid">付費</i></span><span class="dk-it">🎰 賭場</span><span class="dk-it">🎭 旋轉木馬劇場 Carousel Lounge</span></div></div><div class="dk-row dk-food"><div class="dk-num">6<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 主餐廳 Il Ciliegio<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ 主餐廳 Le Cerisier<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ 主餐廳 Lighthouse<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ HOLA! 西班牙小館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍽️ L'Atelier 法式小館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍫 Jean-Philippe 巧克力・可麗餅<i class="dk-paid">付費</i></span><span class="dk-it">🛍️ 榮耀大道商店街・攝影館</span></div></div><div class="dk-row dk-food"><div class="dk-num">5<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 主餐廳 Posidonia（早餐、午餐也在這）<i class="dk-free">免費</i></span><span class="dk-it">🛎️ 服務櫃台 Guest Service</span><span class="dk-it">🚌 岸上觀光櫃台</span><span class="dk-it">🎭 倫敦大劇院 London Theatre</span><span class="dk-it">💎 水晶樓梯中庭</span></div></div><div class="dk-row"><div class="dk-num">4<small>樓</small></div><div class="dk-items"><span class="dk-it">🏥 醫務室 Medical Centre</span><span class="dk-it">🚪 登船口</span></div></div></div>
+      <p class="tip-hint">餐廳名稱與位置整理自 Cruise Critic、CruiseMapper 等郵輪網站的 MSC 榮耀號資料；亞洲航次的特色餐廳可能不同，請以船上 MSC for Me App 和每日公報為準。</p>
+      <div class="btn-row"><a class="gmap-btn" href="https://cruise.com.tw/ships/95/deck-plan" target="_blank" rel="noopener">🗺️ 看完整甲板平面圖（需要網路）</a></div>
+    </div>
+
+    <div class="card">
       <h2>🍽️ 免費餐飲與離船注意事項</h2>
       <ul class="clean">
-        <li><strong>4 間免費餐廳：</strong>15 樓市集自助餐廳（約 05:30～凌晨 01:00，供餐時段最長，全天有熱水可裝保溫瓶）＋ 3 間主餐廳（依房卡指定餐廳與梯次用餐，採單點套餐制）。<b>主餐廳晚餐遲到約 15 分鐘可能就不能進場</b>，請準時。</li>
+        <li><strong>4 間免費餐廳：</strong>15 樓市集自助餐廳（約 05:30～凌晨 01:00，供餐時段最長，全天有熱水可裝保溫瓶）＋ 4 間主餐廳：<b>5 樓 Posidonia</b>、<b>6 樓 Il Ciliegio、Le Cerisier、Lighthouse</b>（依房卡指定餐廳與梯次用餐，採單點套餐制）。<b>主餐廳晚餐遲到約 15 分鐘可能就不能進場</b>，請準時。</li>
         <li><strong>💵 小費（服務費）：</strong>每人每晚約 <b>US$18</b>，會自動記到房卡帳上，5 晚約每人 US$90，2 歲以下免收。</li>
         <li><strong>🍎 不要把水果、肉帶下船：</strong>日本規定水果、蔬菜、肉類不能帶上岸，違規最重可罰 300 萬日圓。早餐的水果請在船上吃完。</li>
         <li><strong>錯峰用餐秘訣：</strong>登船首日中午與岸上回船尖峰時段 15 樓人潮最多，可改去主餐廳或錯開 30 分鐘。</li>
@@ -1120,8 +1157,16 @@
       <h2>🇯🇵 鹿兒島｜03/16 (二) 07:00–17:00 <span class="badge">停靠海洋港 Marine Port</span></h2>
       <div class="wx-mini" data-wx-mini="kagoshima" data-goto="tab-live">🌤️ 鹿兒島天氣讀取中…</div>
       <div class="return-timer" data-deadline="2027-03-16T15:45:00+09:00" data-date="03/16"><span>⏱️ 最晚上車回港 15:45（當地）</span><span class="rt-val">--</span></div>
-      <div class="notice red">
-        <strong>🧾 日本退稅新制（2026/11/1 起）：</strong>免稅店改為<strong>先付含稅價</strong>，出境時經海關確認商品帶出後才退回消費稅。郵輪旅客須出示<strong>護照＋船舶觀光上陸許可書</strong>。郵輪碼頭能否辦理海關確認、退款怎麼領，請先問船方或店員，<strong>否則稅金可能拿不回來</strong>。
+      <div class="tax-card jp">
+        <div class="tax-head">🧾 日本退稅（2026/11/1 起新制）<span>先付全額，之後才退錢</span></div>
+        <div class="tax-one">👉 <b>一句話：</b>先付全額，大筆的才辦退稅；回船前在碼頭刷機台，錢之後退回信用卡。<b>小東西就別辦了。</b></div>
+        <ol class="tax-steps">
+          <li><b>結帳時：</b>同一家店、同一天，未稅合計滿 <b>¥5,000</b> 才能辦。跟店員說「免稅」，出示<b>護照（或影本）＋船舶觀光上陸許可書</b>，先付<b>全額</b>，並登記退款方式（建議退回<b>信用卡</b>）。</li>
+          <li><b>回船前（鹿兒島碼頭）：</b>鹿兒島是這趟在日本的最後一站，要在<b>回船前</b>到碼頭的免稅機台刷護照。<b>綠色</b>＝完成；<b>紅色</b>＝帶商品給海關看。</li>
+          <li><b>之後：</b>店家或退稅公司把稅金退回你登記的信用卡等，可能扣手續費，入帳要等一段時間。</li>
+        </ol>
+        <div class="tax-warn">⚠️ <b>同一張收據的東西要全部帶著</b>，少一樣整張都退不了。<br/>⚠️ 已經在日本吃掉、用掉的，要跟海關人員說，不能直接刷機台。<br/>⚠️ 護照如果被船方收走，碼頭有沒有機台、護照怎麼拿，<b>請先問船方</b>。</div>
+        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="jp">🗣️ 給店員看：我要辦免稅</button></div>
       </div>
       <div class="taxi-banner">
         <strong>🚕 鹿兒島交通：</strong>從郵輪碼頭搭<b>計程車到天文館約 20～30 分鐘、¥3,000 左右</b>，3～4 人分攤最省事。船公司有時會開接駁車到市區（請看船上公告）。<br/>
@@ -1206,6 +1251,18 @@
       <div class="notice yellow">📱 <b>Uber／Kakao T 叫車 App 請在台灣先註冊好、完成手機簡訊驗證</b>，到韓國後可能收不到驗證碼。</div>
       <div class="notice yellow">⚓ 濟州有<strong>北港（濟州港）</strong>與<strong>南港（江汀港）</strong>兩個郵輪碼頭，兩港相距約 1 小時車程。停哪一個請以<strong>前一晚船上公報</strong>為準，再看對應分頁。</div>
       <div class="wx-mini" data-wx-mini="jeju" data-goto="tab-live">🌤️ 濟州市天氣讀取中…</div>
+      <div class="tax-card kr">
+        <div class="tax-head">🧾 韓國退稅（2026 新制）<span>結帳時直接扣稅，最簡單</span></div>
+        <div class="tax-one">👉 <b>一句話：</b>結帳時說「Tax Free」、給護照，<b>當場就便宜了</b>。</div>
+        <ol class="tax-steps">
+          <li><b>找標誌：</b>店門口或櫃台有「<b>Tax Free／Tax Refund</b>」標誌（Olive Young、樂天超市、emart 都有）。</li>
+          <li><b>金額：</b>同一家店、<b>同一張收據滿 ₩15,000</b>；未滿 ₩1,000,000 可以當場扣稅（整趟累計 ₩5,000,000 內）。大約便宜 5～8%。</li>
+          <li><b>結帳前：</b>先跟店員說要退稅，出示<b>護照（或影本）＋上陸許可證</b>，店員掃描後直接用扣稅後的價格付款。</li>
+        </ol>
+        <div class="tax-ok">✅ 2026 年 4 月 6 日起，<b>郵輪旅客也能在店裡直接扣稅</b>（以前只能到港口排隊）。濟州市區七星路、蓮洞一帶也有十多個退稅櫃台和機台。</div>
+        <div class="tax-warn">⚠️ 不要留到碼頭才辦，<b>每家店結帳時就扣掉</b>最保險。<br/>⚠️ 不同次結帳的收據不能合併計算。<br/>⚠️ 護照如果被船方收走，要帶什麼證件，<b>請先問船方或店員</b>。</div>
+        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="kr">🗣️ 給店員看：我要退稅</button></div>
+      </div>
       <div class="return-timer" data-deadline="2027-03-17T19:30:00+09:00" data-date="03/17"><span>⏱️ 建議回到碼頭 19:30（當地）</span><span class="rt-val">--</span></div>
       <div class="taxi-banner">
         <strong>🚕 濟州島計程車／Uber 車資參考：</strong>一般中型計程車起跳價 <strong>₩4,300（約 NT$100，含前 2km）</strong>，之後每 131m 加 ₩100。用 <strong>Uber（UT）或 Kakao T</strong> 都能直接呼叫一般計程車，北港進市區各點單趟幾乎都在 <strong>₩4,500～8,500（約 NT$105～200）</strong> 之間！
@@ -1295,6 +1352,18 @@
       <div class="notice yellow">📱 <b>Uber／Kakao T 叫車 App 請在台灣先註冊好、完成手機簡訊驗證</b>，到韓國後可能收不到驗證碼。</div>
       <div class="notice yellow">⚓ 濟州有<strong>北港（濟州港）</strong>與<strong>南港（江汀港）</strong>兩個郵輪碼頭。停哪一個請以<strong>前一晚船上公報</strong>為準，再看對應分頁。</div>
       <div class="wx-mini" data-wx-mini="seogwipo" data-goto="tab-live">🌤️ 西歸浦天氣讀取中…</div>
+      <div class="tax-card kr">
+        <div class="tax-head">🧾 韓國退稅（2026 新制）<span>結帳時直接扣稅，最簡單</span></div>
+        <div class="tax-one">👉 <b>一句話：</b>結帳時說「Tax Free」、給護照，<b>當場就便宜了</b>。</div>
+        <ol class="tax-steps">
+          <li><b>找標誌：</b>店門口或櫃台有「<b>Tax Free／Tax Refund</b>」標誌（Olive Young、樂天超市、emart 都有）。</li>
+          <li><b>金額：</b>同一家店、<b>同一張收據滿 ₩15,000</b>；未滿 ₩1,000,000 可以當場扣稅（整趟累計 ₩5,000,000 內）。大約便宜 5～8%。</li>
+          <li><b>結帳前：</b>先跟店員說要退稅，出示<b>護照（或影本）＋上陸許可證</b>，店員掃描後直接用扣稅後的價格付款。</li>
+        </ol>
+        <div class="tax-ok">✅ 2026 年 4 月 6 日起，<b>郵輪旅客也能在店裡直接扣稅</b>（以前只能到港口排隊）。濟州市區七星路、蓮洞一帶也有十多個退稅櫃台和機台。</div>
+        <div class="tax-warn">⚠️ 不要留到碼頭才辦，<b>每家店結帳時就扣掉</b>最保險。<br/>⚠️ 不同次結帳的收據不能合併計算。<br/>⚠️ 護照如果被船方收走，要帶什麼證件，<b>請先問船方或店員</b>。</div>
+        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="kr">🗣️ 給店員看：我要退稅</button></div>
+      </div>
       <div class="return-timer" data-deadline="2027-03-17T19:30:00+09:00" data-date="03/17"><span>⏱️ 建議回到碼頭 19:30（當地）</span><span class="rt-val">--</span></div>
       <div class="taxi-banner">
         <strong>🚕 濟州島南港計程車／Uber 車資參考：</strong>起跳價同樣為 <strong>₩4,300（約 NT$100）</strong>。江汀港往返西歸浦市區（emart、偶來市場、Olive Young）單趟約 <strong>₩5,500～9,500（約 NT$130～220）</strong>；若要跨島去北側濟州市區（UNIQLO／樂天超市）單趟約 50～60 分鐘、車資約 <strong>₩38,000～45,000</strong>。
@@ -1810,7 +1879,7 @@
         items: [
           { name: '回船時間提醒', desc: '表定 17:00 啟航，務必最遲於 15:45 前在市區上車返回港口，預留出境查驗時間。' },
           { name: '下雨或想輕鬆一點', desc: '櫻島渡輪碼頭旁的鹿兒島水族館（io World）是室內景點，適合下雨天；天文館商店街也有遮雨棚。從水族館走到天文館約 1.2 公里，長輩可搭計程車。' },
-          { name: '退稅新制（2026/11/1 起）', desc: '日本免稅改為先付含稅價、出境經海關確認後退款，郵輪旅客需護照＋船舶觀光上陸許可書。郵輪碼頭能否辦海關確認請先問船方，否則稅金可能退不回來。' }
+          { name: '退稅新制（2026/11/1 起）', desc: '先付全額，回船前在鹿兒島碼頭的免稅機台刷護照確認，之後退回信用卡。詳見分頁上方的退稅說明卡。' }
         ]
       },
       {
@@ -1851,7 +1920,7 @@
         intro: '停靠濟州北港出關就是舊濟州市區，所有逛街點都在 15 分鐘車程內。可用 Uber（UT）或現場排班計程車，單趟車資大多落在 ₩4,500～8,000（約 NT$105～190）。',
         items: [
           { name: '回船時間提醒', desc: '21:00 啟航，建議最遲於 19:30 前從新濟州或東門市場搭車返回碼頭。' },
-          { name: '韓國退稅貼士', desc: '標示 Tax Free／Tax Refund 的店家單筆滿 ₩15,000 可辦即時退稅，需出示護照；若護照由船方保管，請先問店員是否接受影本＋上陸許可證。' }
+          { name: '韓國退稅貼士', desc: '標示 Tax Free／Tax Refund 的店家，同一張收據滿 ₩15,000 結帳時就能直接扣稅（2026/4/6 起郵輪旅客也適用）。出示護照（或影本＋上陸許可證），詳見分頁上方的退稅說明卡。' }
         ]
       },
       {
@@ -3310,6 +3379,17 @@
     });
     window.addEventListener('appinstalled', () => { bar.classList.remove('show'); help.classList.remove('show'); });
   })();
+</script>
+
+<script>
+  // ===== v18：退稅句子卡 =====
+  document.querySelectorAll('[data-taxphrase]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.taxphrase === 'jp') {
+      showDriverFullscreen('🇯🇵 退稅溝通卡', '免税でお願いします。<br/><span style="font-size:1.2rem;">クルーズ船の乗客です。パスポート（コピー）と船舶観光上陸許可書があります。<br/>返金はクレジットカードでお願いします。</span>', 'Menzei de onegai shimasu.', '我要辦免稅。我是郵輪旅客，有護照（影本）和船舶觀光上陸許可書。退款請退到信用卡。', null, '請給店員看');
+    } else {
+      showDriverFullscreen('🇰🇷 退稅溝通卡', '택스 리펀드(즉시 환급) 해 주세요.<br/><span style="font-size:1.2rem;">크루즈 승객입니다. 여권(사본)과 관광상륙허가서가 있습니다.</span>', 'Tax refund hae juseyo.', '請幫我辦即時退稅。我是郵輪旅客，有護照（影本）和觀光上陸許可證。', null, '請給店員看');
+    }
+  }));
 </script>
 
 </body>
