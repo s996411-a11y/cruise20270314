@@ -1,6 +1,6 @@
 // 離線功能：第一次有網路時把攻略存到手機，之後沒網路也能打開。
 // 更新攻略時，把下面的版本號改掉（例如 v16 → v17），長輩下次連網打開就會自動拿到新版。
-const CACHE = 'msc2027-v18';
+const CACHE = 'msc2027-v23';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

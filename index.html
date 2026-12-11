@@ -797,6 +797,47 @@
   .tax-warn { background: #fff7ed; border-radius: 10px; padding: 8px 11px; font-size: 0.9rem; line-height: 1.6; color: #7c2d12; }
   .tax-ok { background: #ecfdf5; border-radius: 10px; padding: 8px 11px; font-size: 0.9rem; line-height: 1.6; color: #065f46; margin-bottom: 8px; }
 
+  /* ===== v19：刷卡與現金 ===== */
+  .pay-list { display: flex; flex-direction: column; gap: 8px; }
+  .pay-row { border: 1.5px solid var(--border); border-left: 5px solid var(--ocean); border-radius: 12px; padding: 10px 12px; background: #fff; }
+  .pay-row.jp { border-left-color: #e11d48; }
+  .pay-row.kr { border-left-color: var(--teal); }
+  .pay-row.muted { opacity: .75; }
+  .pay-when { font-size: 0.86rem; font-weight: 800; color: var(--muted); }
+  .pay-card { font-size: 1.08rem; font-weight: 900; color: var(--navy); margin: 2px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pay-card small { font-size: 0.82rem; font-weight: 700; color: var(--ocean); }
+  .pay-note { font-size: 0.9rem; color: #334155; line-height: 1.55; }
+  .pay-tbd, .pay-ok { font-style: normal; font-size: 0.72rem; font-weight: 800; border-radius: 6px; padding: 2px 7px; }
+  .pay-tbd { background: #fef3c7; color: #92400e; }
+  .pay-ok { background: #dcfce7; color: #166534; }
+  .pay-days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pay-days span { background: #e0f2fe; color: #075985; border-radius: 999px; padding: 7px 12px; font-weight: 800; font-size: 0.92rem; }
+  .pay-cash { display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; line-height: 1.55; }
+  .pay-cash div { background: #f8fafc; border-radius: 10px; padding: 9px 11px; }
+  .pay-cash b:first-child { display: block; color: var(--navy); }
+  .pay-strip { background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; border-radius: 10px; padding: 8px 11px; font-size: 0.88rem; margin: 0 0 8px; cursor: pointer; }
+
+  /* ===== v23：餐廳、示意圖、行李 ===== */
+  .dk-click { cursor: pointer; border: 1.5px solid #fdba74; }
+  .dk-click:active { transform: scale(.98); }
+  .dk-more { color: #c2410c; font-size: 1rem; }
+  .ship-side-wrap { border-radius: 12px; overflow-x: auto; border: 1.5px solid #94a3b8; -webkit-overflow-scrolling: touch; }
+  .ship-side { display: block; width: 100%; min-width: 660px; height: auto; }
+  .deck-shot .photo-slot { min-height: 160px; }
+  .deck-shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .deck-shot { position: relative; }
+  .pk-total { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); }
+  .pk-bar { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .pk-bar i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .2s; }
+  .pk-group { margin-top: 14px; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .pk-group[data-pk-group="ban"] { border-color: #fecdd3; }
+  .pk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f1f5f9; padding: 9px 12px; font-size: 0.98rem; color: var(--navy); }
+  .pk-group[data-pk-group="ban"] .pk-head { background: #fff1f2; color: #9f1239; }
+  .pk-count { font-size: 0.82rem; font-weight: 800; color: var(--teal); white-space: nowrap; }
+  .pk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-top: 1px dashed var(--border); font-size: 0.95rem; cursor: pointer; }
+  .pk-item input { flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: var(--teal); }
+  .pk-item.done span { color: var(--muted); text-decoration: line-through; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -900,21 +941,26 @@
 
 <nav class="tabs" id="tabNav">
   <button class="active" data-target="tab-ship">🚢 上船須知</button>
-  <button data-target="tab-sos">🆘 緊急求助</button>
-  <button data-target="tab-live">💱 匯率＆天氣</button>
+  <button data-target="tab-pack">🧳 行李準備</button>
+  <button data-target="tab-deck">🛗 船上樓層</button>
   <button data-target="tab-pkg">📶 網路與飲料</button>
+  <button data-target="tab-pay">💳 刷卡與現金</button>
+  <button data-target="tab-tax">🧾 退稅</button>
+  <button data-target="tab-live">💱 匯率＆天氣</button>
   <button data-target="tab-kagoshima">🇯🇵 鹿兒島</button>
   <button data-target="tab-jeju-n">🇰🇷 濟州（北港）</button>
   <button data-target="tab-jeju-s">🇰🇷 濟州（南港）</button>
   <button data-target="tab-driver">🚕 給司機看</button>
   <button data-target="tab-money">💰 記帳</button>
   <button data-target="tab-album">📸 每日相簿</button>
+  <button data-target="tab-sos">🆘 緊急求助</button>
 </nav>
 
 <main>
   <!-- ================= TAB 1: 登船＆船上攻略 ================= -->
   <section id="tab-ship" class="panel active">
     <div class="card">
+      <div class="pay-strip" data-goto="tab-pack" style="margin-bottom:10px;">🧳 完整的行李打包清單（衣物、藥品、電器、不能帶的東西）看「行李準備」分頁 ›</div>
       <h2>✅ 基隆港登船前隨身包檢查清單 <span class="badge warn">不可託運</span><span class="check-progress" id="checkProgress"></span></h2>
       <p class="tip-hint" style="margin-bottom:8px;">3/14 預計 17:30 啟航，建議最遲於起航前 3 小時（約 14:00～14:30）抵達基隆港辦理報到與行李託運。勾選狀態會自動記住。</p>
       <div class="notice yellow">📍 <b>登船地點：基隆港西岸旅客中心</b>，從基隆火車站北站出口走路約 10～15 分鐘。行李在碼頭貼好行李條交給工作人員，會直接送到房間；房間通常下午 2～3 點後才開，可以先到 15 樓自助餐廳吃午餐。</div>
@@ -941,14 +987,7 @@
       </ul>
     </div>
 
-    <div class="card">
-      <h2>🛗 船上樓層表（找餐廳） <span class="badge teal">像電梯樓層表一樣看</span></h2>
-      <p class="tip-hint" style="margin:0 0 8px;"><b>你的主餐廳和用餐時段寫在房卡上</b>，照著房卡上的名字找下面的樓層就對了。電梯和樓梯分成前、中、後三區，搭到樓層後看牆上的指示牌。</p>
-      <div class="dk-legend"><i class="dk-free">免費</i> 包含在船票裡　<i class="dk-paid">付費</i> 要另外付錢（多半要預約）</div>
-      <div class="deck-list"><div class="dk-row"><div class="dk-num">19<small>樓</small></div><div class="dk-items"><span class="dk-it">🎢 水上滑水道・日光甲板</span></div></div><div class="dk-row dk-food"><div class="dk-num">18<small>樓</small></div><div class="dk-items"><span class="dk-it">🧸 兒童俱樂部（LEGO 等）</span><span class="dk-it dk-it-food">🍽️ 遊艇會專屬餐廳<i class="dk-yc">遊艇會</i></span></div></div><div class="dk-row"><div class="dk-num">16<small>樓</small></div><div class="dk-items"><span class="dk-it">🏊 戶外泳池 Horizon</span><span class="dk-it">🎳 保齡球・F1 模擬器・運動場<i class="dk-paid">付費</i></span></div></div><div class="dk-row dk-food"><div class="dk-num">15<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 市集自助餐廳 Marketplace Buffet<i class="dk-free">免費</i></span><span class="dk-it">🏊 主泳池 Atmosphere</span></div></div><div class="dk-row"><div class="dk-num">8–14<small>樓</small></div><div class="dk-items"><span class="dk-it">🛏️ 客房</span></div></div><div class="dk-row dk-food"><div class="dk-num">7<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ Butcher's Cut 牛排館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍽️ Kaito 鐵板燒・壽司吧<i class="dk-paid">付費</i></span><span class="dk-it">🎰 賭場</span><span class="dk-it">🎭 旋轉木馬劇場 Carousel Lounge</span></div></div><div class="dk-row dk-food"><div class="dk-num">6<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 主餐廳 Il Ciliegio<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ 主餐廳 Le Cerisier<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ 主餐廳 Lighthouse<i class="dk-free">免費</i></span><span class="dk-it dk-it-food">🍽️ HOLA! 西班牙小館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍽️ L'Atelier 法式小館<i class="dk-paid">付費</i></span><span class="dk-it dk-it-food">🍫 Jean-Philippe 巧克力・可麗餅<i class="dk-paid">付費</i></span><span class="dk-it">🛍️ 榮耀大道商店街・攝影館</span></div></div><div class="dk-row dk-food"><div class="dk-num">5<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food">🍽️ 主餐廳 Posidonia（早餐、午餐也在這）<i class="dk-free">免費</i></span><span class="dk-it">🛎️ 服務櫃台 Guest Service</span><span class="dk-it">🚌 岸上觀光櫃台</span><span class="dk-it">🎭 倫敦大劇院 London Theatre</span><span class="dk-it">💎 水晶樓梯中庭</span></div></div><div class="dk-row"><div class="dk-num">4<small>樓</small></div><div class="dk-items"><span class="dk-it">🏥 醫務室 Medical Centre</span><span class="dk-it">🚪 登船口</span></div></div></div>
-      <p class="tip-hint">餐廳名稱與位置整理自 Cruise Critic、CruiseMapper 等郵輪網站的 MSC 榮耀號資料；亞洲航次的特色餐廳可能不同，請以船上 MSC for Me App 和每日公報為準。</p>
-      <div class="btn-row"><a class="gmap-btn" href="https://cruise.com.tw/ships/95/deck-plan" target="_blank" rel="noopener">🗺️ 看完整甲板平面圖（需要網路）</a></div>
-    </div>
+    <div class="pay-strip" data-goto="tab-deck">🛗 找餐廳、櫃台、醫務室在幾樓？看「船上樓層」分頁 ›</div>
 
     <div class="card">
       <h2>🍽️ 免費餐飲與離船注意事項</h2>
@@ -976,71 +1015,154 @@
     </div>
   </section>
 
-  <!-- ================= TAB：緊急求助 ================= -->
-  <section id="tab-sos" class="panel">
+  <!-- ================= TAB：刷卡與現金 ================= -->
+  <section id="tab-pay" class="panel">
     <div class="card">
-      <h2>🆘 緊急電話 <span class="badge warn">點號碼可以直接撥打</span></h2>
-      <p class="tip-hint" style="margin:0 0 6px;">用台灣門號在國外打電話，會收國際漫遊費。<b>110、112、119 是免費的</b>。</p>
-
-      <div class="sos-group">
-        <h3>🇯🇵 在日本（鹿兒島）</h3>
-        <div class="sos-list">
-          <a class="sos-item red" href="tel:110"><span class="sos-num">110</span><span class="sos-label"><b>警察</b>被偷、被搶、走失</span><span class="sos-call">撥打</span></a>
-          <a class="sos-item red" href="tel:119"><span class="sos-num">119</span><span class="sos-label"><b>救護車、火警</b>受傷、急病</span><span class="sos-call">撥打</span></a>
-          <a class="sos-item" href="tel:05038162787"><span class="sos-num">050-3816-2787</span><span class="sos-label"><b>日本旅客熱線</b>24 小時，<b>可說中文</b></span><span class="sos-call">撥打</span></a>
-          <a class="sos-item" href="tel:09019229740"><span class="sos-num">090-1922-9740</span><span class="sos-label"><b>台灣駐福岡辦事處</b>急難救助專線（24 小時）</span><span class="sos-call">撥打</span></a>
-        </div>
-      </div>
-
-      <div class="sos-group">
-        <h3>🇰🇷 在韓國（濟州）</h3>
-        <div class="sos-list">
-          <a class="sos-item red" href="tel:112"><span class="sos-num">112</span><span class="sos-label"><b>警察</b>被偷、被搶、走失</span><span class="sos-call">撥打</span></a>
-          <a class="sos-item red" href="tel:119"><span class="sos-num">119</span><span class="sos-label"><b>救護車、火警</b>受傷、急病</span><span class="sos-call">撥打</span></a>
-          <a class="sos-item" href="tel:0221330"><span class="sos-num">02-1330</span><span class="sos-label"><b>韓國旅遊熱線</b>24 小時，<b>可說中文</b>，也能幫忙翻譯</span><span class="sos-call">撥打</span></a>
-          <a class="sos-item" href="tel:01045377961"><span class="sos-num">010-4537-7961</span><span class="sos-label"><b>台灣駐釜山辦事處</b>（管濟州）急難救助專線</span><span class="sos-call">撥打</span></a>
-        </div>
-      </div>
-
-      <div class="sos-group">
-        <h3>🇹🇼 打回台灣：外交部緊急聯絡中心（24 小時）</h3>
-        <div class="sos-list">
-          <a class="sos-item" href="tel:+886800085095"><span class="sos-num">+886-800-085-095</span><span class="sos-label"><b>在日本、韓國都能打</b>（要付國際電話費）</span><span class="sos-call">撥打</span></a>
-        </div>
-      </div>
-      <p class="tip-hint">駐外辦事處的急難專線只用在車禍、搶劫、生命危險等緊急狀況；護照、簽證等一般問題請在上班時間打辦公室電話。電話號碼取自外交部、日本觀光局、韓國觀光公社公告（2026/12 查詢）。</p>
-    </div>
-
-    <div class="card">
-      <h2>🧓 走失了怎麼辦？ <span class="badge teal">給當地人看</span></h2>
-      <p class="tip-hint" style="margin:0 0 8px;">如果和家人走散，<b>不要亂走</b>，找警察、店員或路人，按下面的按鈕，把手機拿給對方看。先在下方填好家人電話，卡片上就會自動顯示。</p>
-      <div class="form-grid">
-        <div class="field"><label>家人姓名</label><input id="lostName" placeholder="例如：王小明（兒子）" /></div>
-        <div class="field"><label>家人手機（要加國碼，例如 +886-912-345-678）</label><input id="lostPhone" inputmode="tel" placeholder="+886-9xx-xxx-xxx" /></div>
-      </div>
-      <div class="saved-hint" id="lostSaved"></div>
-      <div class="btn-row">
-        <button type="button" class="big-btn red" data-lost="jp">🇯🇵 在鹿兒島走失</button>
-        <button type="button" class="big-btn red" data-lost="krn">🇰🇷 在濟州市（北港）走失</button>
-        <button type="button" class="big-btn red" data-lost="krs">🇰🇷 在西歸浦（南港）走失</button>
+      <h2>💳 哪裡刷哪張卡 <span class="badge teal">我們家的分工</span></h2>
+      <p class="tip-hint" style="margin:0 0 8px;">整理日期 2026/12/12。標 <i class="pay-tbd">2027 待公告</i> 的優惠目前只公告到 2026 年底，出發前要再確認 2027 年的新方案。</p>
+      <div class="pay-list">
+        <div class="pay-row"><div class="pay-when">🧾 山富尾款</div><div class="pay-card">台新 Richart<small>切「玩旅刷」</small><i class="pay-ok">已延長至 2027/12/31</i></div>
+          <div class="pay-note">山富是玩旅刷指定旅行社，最高 3.3%；山富另有滿 3.5 萬送 600 點、分期滿額加贈 1,000 點。<b>要拿 3.3% 請一次付清</b>（0 利率分期不列入回饋）。</div></div>
+        <div class="pay-row"><div class="pay-when">🚢 船上帳單（美金）</div><div class="pay-card">台新 Richart<small>切「玩旅刷」</small><i class="pay-ok">已延長至 2027/12/31</i></div>
+          <div class="pay-note">下船前一天結算。外幣交易都算，扣掉 1.5% 海外手續費後淨約 1.8%。<b>若 Richart 沒達 Level 2，船卡改綁台新商務卡。</b></div></div>
+        <div class="pay-row jp"><div class="pay-when">🇯🇵 鹿兒島（日幣）</div><div class="pay-card">聯邦吉鶴卡<small>綁 Apple Pay／Google Pay 感應</small><i class="pay-tbd">2027 待公告</i></div>
+          <div class="pay-note">日幣 2.5% 無上限＋感應加碼 1.5%（需登錄）＋熱門商店 3%。<b>要以日幣請款才有回饋。</b></div></div>
+        <div class="pay-row jp"><div class="pay-when">🇯🇵 鹿兒島（備案）</div><div class="pay-card">玉山熊本熊卡<i class="pay-tbd">2027 待公告</i></div>
+          <div class="pay-note">日本 2.5%＋指定商店 6%（需登錄，每期上限 500 元）。</div></div>
+        <div class="pay-row kr"><div class="pay-when">🇰🇷 濟州（韓元）</div><div class="pay-card">台新 Richart<small>切「玩旅刷」</small><i class="pay-ok">已延長至 2027/12/31</i></div>
+          <div class="pay-note">吉鶴、熊本熊在韓國沒有加碼，改用 Richart。</div></div>
+        <div class="pay-row"><div class="pay-when">🛟 備用卡</div><div class="pay-card">台新商務卡<i class="pay-tbd">2027 待公告</i></div>
+          <div class="pay-note">國外消費 2.5% 現金回饋無上限、不用切換方案（目前是 2026 全年活動）。</div></div>
+        <div class="pay-row muted"><div class="pay-when">其他</div><div class="pay-card">聯邦 LINE Pay、玉山醫師聯名</div>
+          <div class="pay-note">沒有特別的海外加碼。</div></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>💊 藥局溝通卡 <span class="badge">點一下放大給藥師看</span></h2>
-      <p class="tip-hint" style="margin:0 0 8px;">船上醫務室收費很高；小病痛可以在岸上的藥局（日本：ドラッグストア；韓國：약국）買藥。慢性病的藥請從台灣帶足。</p>
-      <div class="driver-section-title">🇯🇵 日本藥局</div>
-      <div class="driver-grid" id="pharmaJP"></div>
-      <div class="driver-section-title">🇰🇷 韓國藥局</div>
-      <div class="driver-grid" id="pharmaKR"></div>
+      <h2>📅 哪一天要切「玩旅刷」</h2>
+      <p class="tip-hint" style="margin:0 0 6px;">Richart 一天只能選一種方案，下面這幾天要記得在 App 切到「玩旅刷」：</p>
+      <div class="pay-days">
+        <span>🧾 刷山富尾款當天</span><span>🇰🇷 03/17 濟州</span><span>🚢 03/18 船上結算日</span>
+      </div>
+      <ul class="clean" style="margin-top:10px;">
+        <li>Richart 要達 <b>Level 2</b>（用台新帳戶自動扣繳卡費），不然只有 1.3%。</li>
+        <li>玩旅刷加碼上限是「永久信用額度＋30 萬」，10 萬左右的旅費不會超過。</li>
+        <li>出發前確認<b>信用額度</b>夠刷旅費＋船上帳單，不夠可以申請臨時調高額度。</li>
+      </ul>
     </div>
 
     <div class="card">
-      <h2>🩺 家人健康資料 <span class="badge warn">只存在這支手機</span></h2>
-      <p class="tip-hint" style="margin:0 0 6px;">看醫生或叫救護車時可以直接給對方看。資料只存在這支手機；按「下載含照片的離線版」時會一起存進檔案，傳給家人前請確認。</p>
-      <div id="healthList"></div>
-      <div class="btn-row"><button type="button" class="big-btn light" id="addPerson">＋ 新增一位家人</button></div>
-      <div class="saved-hint" id="healthSaved"></div>
+      <h2>⚠️ 刷卡時被問「要付台幣還是當地幣」</h2>
+      <div class="notice red" style="margin:0;"><b>一律選當地幣別</b>：船上選美金、日本選日幣、韓國選韓元。<b>不要選台幣</b>，選台幣會被多收一筆匯差（DCC）。吉鶴卡也要用日幣請款才有回饋。</div>
+      <div class="btn-row"><button type="button" class="big-btn light" data-dcc="jp">🗣️ 給店員看（日文）</button><button type="button" class="big-btn light" data-dcc="kr">🗣️ 給店員看（韓文）</button></div>
+    </div>
+
+    <div class="card">
+      <h2>💴 要帶多少現金</h2>
+      <div class="pay-cash">
+        <div><b>🚢 船上</b>全程不收現金，船卡綁信用卡就好。</div>
+        <div><b>🇯🇵 鹿兒島</b>準備 <b>1～2 萬日圓</b>：小店、神社、公車、路面電車常要現金。</div>
+        <div><b>🇰🇷 濟州</b>每人 <b>2～3 萬韓元</b>，多換 1,000、10,000 韓元小鈔：東門市場、偶來市場的小吃攤多半只收現金；伴手禮店大多能刷卡。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚕 叫車 App（出發前先裝好、綁卡）</h2>
+      <ul class="clean">
+        <li><b>🇯🇵 鹿兒島：</b>GO（當地最多人用）、Uber Taxi（2025/11 起鹿兒島市可用）。</li>
+        <li><b>🇰🇷 濟州：</b>Uber 可用；當地主流是 Kakao T，外國人可以用 k.ride。偏遠景點傍晚比較難叫車，帶長輩可以考慮包車。</li>
+        <li>帳號和手機簡訊驗證<b>請在台灣先完成</b>，到當地可能收不到驗證碼。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB：行李準備 ================= -->
+  <section id="tab-pack" class="panel">
+    <div class="card">
+      <h2>🧳 行李準備清單 <span class="badge teal">勾選會自動記住</span></h2>
+      <div class="pk-total"><div class="pk-bar"><i id="pkBar"></i></div><span id="pkTotal"></span></div>
+      <div class="notice yellow" style="margin-top:10px;">🎒 <b>第一天的隨身包</b>：上船後房間要下午 2～3 點才能進去，大行李會晚點送到。<b>藥、證件、充電器、泳衣、薄外套</b>請放隨身包。</div>
+      <div class="pk-group" data-pk-group="docs"><div class="pk-head"><b>📄 證件與要印的東西（放隨身包，不可託運）</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="docs-0" /><span>護照正本（效期 6 個月以上）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-1" /><span>護照影本 2～3 份（A4、清楚）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-2" /><span>船票／登船證（線上報到後列印）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-3" /><span>行李條（每件託運行李一張，列印後用透明膠帶或行李套固定）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-4" /><span>旅遊保險單、山富訂位資料</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-5" /><span>信用卡（吉鶴、熊本熊、Richart、商務卡）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-6" /><span>日圓 1～2 萬、韓元每人 2～3 萬（含小鈔）</span></label><label class="pk-item"><input type="checkbox" data-pk="docs-7" /><span>筆（填入境卡、行李條）</span></label></div><div class="pk-group" data-pk-group="clothes"><div class="pk-head"><b>👕 衣物</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="clothes-0" /><span>換洗衣物 6 天份（洋蔥式穿法）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-1" /><span>防風外套（濟州海風大）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-2" /><span>薄外套或毛衣（船上冷氣強）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-3" /><span>白色衣服 1 套（白色派對）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-4" /><span>正式一點的服裝（船長之夜）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-5" /><span>睡衣、貼身衣物、襪子</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-6" /><span>好走的鞋（岸上走很多路）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-7" /><span>泳衣（船上泳池）</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-8" /><span>帽子、太陽眼鏡</span></label><label class="pk-item"><input type="checkbox" data-pk="clothes-9" /><span>摺疊傘或輕便雨衣</span></label></div><div class="pk-group" data-pk-group="toilet"><div class="pk-head"><b>🪥 盥洗與生活用品</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="toilet-0" /><span>牙刷、牙膏（船上不提供）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-1" /><span>室內拖鞋（船上不提供）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-2" /><span>洗面乳、保養品、防曬乳</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-3" /><span>電動刮鬍刀</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-4" /><span>空水壺／保溫瓶（15 樓可免費裝水）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-5" /><span>磁鐵掛勾（房間牆壁是鐵的，好收納）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-6" /><span>曬衣夾、洗衣袋</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-7" /><span>購物袋（日本要另外買）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-8" /><span>口罩（鹿兒島火山灰）</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-9" /><span>濕紙巾、面紙</span></label><label class="pk-item"><input type="checkbox" data-pk="toilet-10" /><span>小型保濕噴霧（船上空調乾）</span></label></div><div class="pk-group" data-pk-group="meds"><div class="pk-head"><b>💊 藥品（放隨身包）</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="meds-0" /><span>慢性病的藥（帶足天數，再多 2～3 天）</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-1" /><span>暈船藥</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-2" /><span>腸胃藥、止瀉藥</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-3" /><span>感冒藥、退燒止痛藥</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-4" /><span>痠痛貼布</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-5" /><span>OK 繃</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-6" /><span>藥單或處方箋（英文更好）</span></label><label class="pk-item"><input type="checkbox" data-pk="meds-7" /><span>在「緊急求助」頁填好家人健康資料</span></label></div><div class="pk-group" data-pk-group="elec"><div class="pk-head"><b>🔌 電子用品</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="elec-0" /><span>手機＋充電線</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-1" /><span>多孔 USB 充電頭（不能帶延長線）</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-2" /><span>萬國轉接頭（船上插座 110V／220V）</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-3" /><span>行動電源（隨身帶，不可託運）</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-4" /><span>上網卡／eSIM，或開通國際漫遊</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-5" /><span>叫車 App：GO、Uber、k.ride（先註冊、綁卡）</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-6" /><span>MSC for Me App（先下載）</span></label><label class="pk-item"><input type="checkbox" data-pk="elec-7" /><span>手機防水袋、耳機</span></label></div><div class="pk-group" data-pk-group="ban"><div class="pk-head"><b>❌ 不能帶上船（打勾代表「確認沒帶」）</b><span class="pk-count"></span></div><label class="pk-item"><input type="checkbox" data-pk="ban-0" /><span>任何酒類（安檢會沒收或代為保管到下船）</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-1" /><span>延長線、有開關或突波保護的排插</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-2" /><span>熨斗、掛燙機、電湯匙、快煮壺、電熱毯</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-3" /><span>吹風機、捲髮棒（台灣出發手冊列為禁止；房間有吹風機）</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-4" /><span>刀具：水果刀、瑞士刀、折疊刀、美工刀、長刃剪刀（嬰兒食物剪全長 10 公分內除外）</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-5" /><span>蠟燭、線香、打火機以外的易燃物</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-6" /><span>無人機、對講機、電動滑板車</span></label><label class="pk-item"><input type="checkbox" data-pk="ban-7" /><span>生鮮食物、水果、自己帶的飲料</span></label></div>
+      <div class="btn-row"><button type="button" class="big-btn light" id="pkReset">↺ 全部取消勾選</button></div>
+    </div>
+
+    <div class="card">
+      <h2>📏 MSC 行李規定</h2>
+      <ul class="clean">
+        <li><b>託運行李：每人最多 2 件</b>，每件不超過 <b>23 公斤</b>，尺寸約 90×75×43 公分以內。</li>
+        <li><b>手提行李：每人最多 2 件</b>，尺寸約 55×45×25 公分以內（要能過 X 光機）。</li>
+        <li><b>同一間房間合計最多 8 件、總重 100 公斤。</b></li>
+        <li><b>證件、現金、藥品、行動電源、電子產品、貴重物品不要託運</b>，放隨身包。</li>
+        <li>託運行李在碼頭交給工作人員前，<b>一定要綁好行李條</b>，行李會直接送到房間門口。</li>
+        <li>在日本、韓國買的東西回船也要過安檢；家電不拆封、只當商品帶回通常可以，酒類會被代為保管到下船。</li>
+      </ul>
+      <p class="tip-hint">規定整理自 MSC 官網行李說明與台灣出發航次郵輪手冊（2025）。各網站對吹風機的說法不同：國外航線允許，台灣出發手冊列為禁止，以台灣手冊為準、不要帶。</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB：船上樓層 ================= -->
+  <section id="tab-deck" class="panel">
+    <div class="card">
+      <h2>🛗 船上樓層表（找餐廳） <span class="badge teal">點餐廳看介紹和價格</span></h2>
+      <p class="tip-hint" style="margin:0 0 8px;"><b>你的主餐廳和用餐時段寫在房卡上</b>，照著房卡上的名字找下面的樓層就對了。電梯和樓梯分成前、中、後三區，搭到樓層後看牆上的指示牌。<b>有「›」的餐廳可以點進去看特色和價格。</b></p>
+      <div class="dk-legend"><i class="dk-free">免費</i> 包含在船票裡　<i class="dk-paid">付費</i> 要另外付錢（多半要預約）</div>
+      <div class="deck-list"><div class="dk-row"><div class="dk-num">19<small>樓</small></div><div class="dk-items"><span class="dk-it">🎢 水上滑水道・日光甲板</span></div></div><div class="dk-row dk-food"><div class="dk-num">18<small>樓</small></div><div class="dk-items"><span class="dk-it">🧸 兒童俱樂部（LEGO 等）</span><span class="dk-it dk-it-food">🍽️ 遊艇會專屬餐廳<i class="dk-yc">遊艇會</i></span></div></div><div class="dk-row"><div class="dk-num">16<small>樓</small></div><div class="dk-items"><span class="dk-it">🏊 戶外泳池 Horizon（船尾）</span><span class="dk-it">🎳 保齡球・F1 模擬器・運動場<i class="dk-paid">付費</i></span></div></div><div class="dk-row dk-food"><div class="dk-num">15<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food dk-click" data-rest="0" role="button" tabindex="0">🍽️ 市集自助餐廳<i class="dk-free">免費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="8" role="button" tabindex="0">🍲 海中閣火鍋<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it">🏊 主泳池 Atmosphere</span></div></div><div class="dk-row"><div class="dk-num">8–14<small>樓</small></div><div class="dk-items"><span class="dk-it">🛏️ 客房</span></div></div><div class="dk-row dk-food"><div class="dk-num">7<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food dk-click" data-rest="4" role="button" tabindex="0">🥩 美式牛排屋 Butcher's Cut<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="5" role="button" tabindex="0">🍤 海渡鐵板燒<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="6" role="button" tabindex="0">🍣 海渡壽司吧<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it">🎰 賭場</span><span class="dk-it">🎭 旋轉木馬劇場（船尾）</span></div></div><div class="dk-row dk-food"><div class="dk-num">6<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food dk-click" data-rest="2" role="button" tabindex="0">🍽️ 櫻桃餐廳（船尾）<i class="dk-free">免費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="3" role="button" tabindex="0">🍽️ 燈塔餐廳（船尾）<i class="dk-free">免費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="7" role="button" tabindex="0">🌮 墨西哥小館 Hola! Tacos<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it dk-it-food dk-click" data-rest="9" role="button" tabindex="0">🍫 Jean-Philippe 巧克力工坊<i class="dk-paid">付費</i> <b class="dk-more">›</b></span><span class="dk-it">🛍️ 榮耀大道商店街・攝影館</span></div></div><div class="dk-row dk-food"><div class="dk-num">5<small>樓</small></div><div class="dk-items"><span class="dk-it dk-it-food dk-click" data-rest="1" role="button" tabindex="0">🍽️ 海王餐廳 Posidonia（船尾，早午餐也在這）<i class="dk-free">免費</i> <b class="dk-more">›</b></span><span class="dk-it">🛎️ 服務櫃台 Guest Service</span><span class="dk-it">🚌 岸上觀光櫃台</span><span class="dk-it">🎭 倫敦大劇院 London Theatre</span><span class="dk-it">💎 水晶樓梯中庭</span></div></div><div class="dk-row"><div class="dk-num">4<small>樓</small></div><div class="dk-items"><span class="dk-it">🏥 醫務室 Medical Centre</span><span class="dk-it">🚪 登船口</span></div></div></div>
+      <p class="tip-hint">以上是台灣出發（亞洲）航次的餐廳；歐美航線的西班牙小館、法式小館等在亞洲航次沒有。資料整理自郵輪網站與台灣旅客分享，請以船上 MSC for Me App 和每日公報為準。</p>
+    </div>
+
+    <div class="card">
+      <h2>🚢 船的前、中、後怎麼分（離線示意圖）</h2>
+      <div class="ship-side-wrap"><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" class="ship-side" role="img" aria-label="榮耀號側面示意圖"><rect width="760" height="470" fill="#e0f2fe"/><path d="M40,434 L700,434 L735,369.3333333333333 L735,116.0 L60,116.0 L40,318.6666666666667 Z" fill="#ffffff" stroke="#0f2744" stroke-width="2.5"/><path d="M90,116.0 L690,116.0 L690,34.0 L120,34.0 Z" fill="#f8fafc" stroke="#0f2744" stroke-width="2"/><rect x="0" y="434" width="760" height="36" fill="#38bdf8"/><text x="165" y="28" font-size="16" font-weight="800" fill="#0f2744" text-anchor="middle">船尾</text><text x="400" y="28" font-size="16" font-weight="800" fill="#0f2744" text-anchor="middle">船中</text><text x="640" y="28" font-size="16" font-weight="800" fill="#0f2744" text-anchor="middle">船頭 →</text><line x1="280" y1="36" x2="280" y2="432" stroke="#94a3b8" stroke-dasharray="5,5"/><line x1="520" y1="36" x2="520" y2="432" stroke="#94a3b8" stroke-dasharray="5,5"/><line x1="48" y1="420" x2="728" y2="420" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="409" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="425" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4F</text><line x1="48" y1="395" x2="728" y2="395" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="384" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="400" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">5F</text><line x1="48" y1="369" x2="728" y2="369" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="358" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="374" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">6F</text><line x1="48" y1="344" x2="728" y2="344" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="333" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="349" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">7F</text><line x1="48" y1="141" x2="728" y2="141" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="130" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="146" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">15F</text><line x1="48" y1="116" x2="728" y2="116" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="105" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="121" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">16F</text><line x1="48" y1="65" x2="728" y2="65" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="54" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="70" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">18F</text><line x1="48" y1="40" x2="728" y2="40" stroke="#cbd5e1" stroke-width="1"/><rect x="4" y="29" width="34" height="22" rx="5" fill="#0f2744"/><text x="21" y="45" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">19F</text><rect x="300" y="182" width="200" height="26" rx="6" fill="#f1f5f9"/><text x="400" y="200" font-size="14" fill="#475569" text-anchor="middle">8～14 樓：客房</text><rect x="130" y="382" width="70" height="24" rx="6" fill="#15803d"/><text x="165" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">海王餐廳</text><rect x="358" y="382" width="84" height="24" rx="6" fill="#1b4d7a"/><text x="400" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">櫃台・中庭</text><rect x="588" y="382" width="84" height="24" rx="6" fill="#1b4d7a"/><text x="630" y="399" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">倫敦大劇院</text><rect x="94" y="356" width="112" height="24" rx="6" fill="#15803d"/><text x="150" y="373" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">櫻桃・燈塔餐廳</text><rect x="330" y="356" width="140" height="24" rx="6" fill="#c2410c"/><text x="400" y="373" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">墨西哥小館・商店街</text><rect x="116" y="331" width="98" height="24" rx="6" fill="#1b4d7a"/><text x="165" y="348" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">旋轉木馬劇場</text><rect x="351" y="331" width="98" height="24" rx="6" fill="#c2410c"/><text x="400" y="348" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">牛排屋・海渡</text><rect x="295" y="128" width="70" height="24" rx="6" fill="#15803d"/><text x="330" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">自助餐廳</text><rect x="438" y="128" width="84" height="24" rx="6" fill="#c2410c"/><text x="480" y="145" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">海中閣火鍋</text><rect x="130" y="103" width="70" height="24" rx="6" fill="#1b4d7a"/><text x="165" y="120" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">戶外泳池</text><rect x="372" y="103" width="56" height="24" rx="6" fill="#1b4d7a"/><text x="400" y="120" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">運動區</text><rect x="358" y="52" width="84" height="24" rx="6" fill="#1b4d7a"/><text x="400" y="69" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">兒童俱樂部</text><rect x="337" y="27" width="126" height="24" rx="6" fill="#1b4d7a"/><text x="400" y="44" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">滑水道・日光甲板</text><rect x="72" y="407" width="56" height="24" rx="6" fill="#1b4d7a"/><text x="100" y="424" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">登船口</text><rect x="372" y="407" width="56" height="24" rx="6" fill="#1b4d7a"/><text x="400" y="424" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">醫務室</text><g transform="translate(560,448)"><rect x="0" y="-12" width="14" height="14" fill="#15803d" rx="3"/><text x="20" y="0" font-size="13" fill="#0f172a">免費餐廳</text><rect x="95" y="-12" width="14" height="14" fill="#c2410c" rx="3"/><text x="115" y="0" font-size="13" fill="#0f172a">付費</text></g><text x="12" y="462" font-size="12" fill="#0c4a6e">示意圖・非實際比例；只標出有資料可查的大約位置</text></svg></div>
+      <p class="tip-hint">👉 手機上可以<b>左右滑動</b>看完整張圖。左邊是船尾、右邊是船頭；主餐廳大多在船尾，付費餐廳和商店街在船中。</p>
+    </div>
+
+    <div class="card">
+      <h2>🍽️ 特色餐廳套裝方案（參考價）</h2>
+      <ul class="clean">
+        <li><b>2 間 約 US$70</b>：美式牛排屋＋海中閣火鍋</li>
+        <li><b>3 間 約 US$90</b>：美式牛排屋＋海渡壽司吧＋墨西哥小館</li>
+        <li><b>4 間 約 US$120</b>：以上四間全部</li>
+        <li>海渡鐵板燒不在任何套裝裡，只能單點。</li>
+      </ul>
+      <p class="tip-hint">2024 年台灣航次旅客整理的價格，2027 年可能調整；套裝內容固定、不能自己換餐廳。出發前可在 MSC 官網的個人訂位頁面查看當期價格。</p>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ 官方完整甲板圖（存在自己手機，沒網路也能看）</h2>
+      <p class="tip-hint" style="margin:0 0 8px;">官方甲板圖的版權屬於 MSC，不能放在公開網站上。請在有網路時打開下面的連結，把甲板圖<b>截圖</b>，再按「📷 從相簿加入」存進這支手機，之後沒網路也看得到（只存在自己手機，不會上傳）。</p>
+      <div class="deck-shot" id="deckShot"></div>
+      <div class="btn-row"><a class="gmap-btn" href="https://cruise.com.tw/ships/95/deck-plan" target="_blank" rel="noopener">🗺️ 打開官方甲板圖網頁（需要網路）</a></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB：退稅 ================= -->
+  <section id="tab-tax" class="panel">
+    <div class="card">
+      <h2>🧾 日本、韓國退稅 <span class="badge teal">2026 最新規定</span></h2>
+      <p class="tip-hint" style="margin:0 0 4px;">兩國的退稅方式完全不同：<b>韓國結帳時直接扣稅，最簡單；日本要先付全額、回船前在碼頭確認，之後才退錢。</b>出發前請先問船方：在鹿兒島、濟州下船時護照會不會還給我們。</p>
+      <div class="tax-card jp">
+        <div class="tax-head">🧾 日本退稅（2026/11/1 起新制）<span>先付全額，之後才退錢</span></div>
+        <div class="tax-one">👉 <b>一句話：</b>先付全額，大筆的才辦退稅；回船前在碼頭刷機台，錢之後退回信用卡。<b>小東西就別辦了。</b></div>
+        <ol class="tax-steps">
+          <li><b>結帳時：</b>同一家店、同一天，未稅合計滿 <b>¥5,000</b> 才能辦。跟店員說「免稅」，出示<b>護照（或影本）＋船舶觀光上陸許可書</b>，先付<b>全額</b>，並登記退款方式（建議退回<b>信用卡</b>）。</li>
+          <li><b>回船前（鹿兒島碼頭）：</b>鹿兒島是這趟在日本的最後一站，要在<b>回船前</b>到碼頭的免稅機台刷護照。<b>綠色</b>＝完成；<b>紅色</b>＝帶商品給海關看。</li>
+          <li><b>之後：</b>店家或退稅公司把稅金退回你登記的信用卡等，可能扣手續費，入帳要等一段時間。</li>
+        </ol>
+        <div class="tax-warn">⚠️ <b>同一張收據的東西要全部帶著</b>，少一樣整張都退不了。<br/>⚠️ 已經在日本吃掉、用掉的，要跟海關人員說，不能直接刷機台。<br/>⚠️ 護照如果被船方收走，碼頭有沒有機台、護照怎麼拿，<b>請先問船方</b>。</div>
+        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="jp">🗣️ 給店員看：我要辦免稅</button></div>
+      </div>
+      <div class="tax-card kr">
+        <div class="tax-head">🧾 韓國退稅（2026 新制）<span>結帳時直接扣稅，最簡單</span></div>
+        <div class="tax-one">👉 <b>一句話：</b>結帳時說「Tax Free」、給護照，<b>當場就便宜了</b>。</div>
+        <ol class="tax-steps">
+          <li><b>找標誌：</b>店門口或櫃台有「<b>Tax Free／Tax Refund</b>」標誌（Olive Young、樂天超市、emart 都有）。</li>
+          <li><b>金額：</b>同一家店、<b>同一張收據滿 ₩15,000</b>；未滿 ₩1,000,000 可以當場扣稅（整趟累計 ₩5,000,000 內）。大約便宜 5～8%。</li>
+          <li><b>結帳前：</b>先跟店員說要退稅，出示<b>護照（或影本）＋上陸許可證</b>，店員掃描後直接用扣稅後的價格付款。</li>
+        </ol>
+        <div class="tax-ok">✅ 2026 年 4 月 6 日起，<b>郵輪旅客也能在店裡直接扣稅</b>（以前只能到港口排隊）。濟州市區七星路、蓮洞一帶也有十多個退稅櫃台和機台。</div>
+        <div class="tax-warn">⚠️ 不要留到碼頭才辦，<b>每家店結帳時就扣掉</b>最保險。<br/>⚠️ 不同次結帳的收據不能合併計算。<br/>⚠️ 護照如果被船方收走，要帶什麼證件，<b>請先問船方或店員</b>。</div>
+        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="kr">🗣️ 給店員看：我要退稅</button></div>
+      </div>
     </div>
   </section>
 
@@ -1155,19 +1277,10 @@
   <section id="tab-kagoshima" class="panel">
     <div class="card">
       <h2>🇯🇵 鹿兒島｜03/16 (二) 07:00–17:00 <span class="badge">停靠海洋港 Marine Port</span></h2>
+      <div class="pay-strip" data-goto="tab-pay">💳 今天刷：<b>聯邦吉鶴（感應）</b>或玉山熊本熊，選<b>日幣</b>付款｜現金 1～2 萬日圓 ›</div>
       <div class="wx-mini" data-wx-mini="kagoshima" data-goto="tab-live">🌤️ 鹿兒島天氣讀取中…</div>
       <div class="return-timer" data-deadline="2027-03-16T15:45:00+09:00" data-date="03/16"><span>⏱️ 最晚上車回港 15:45（當地）</span><span class="rt-val">--</span></div>
-      <div class="tax-card jp">
-        <div class="tax-head">🧾 日本退稅（2026/11/1 起新制）<span>先付全額，之後才退錢</span></div>
-        <div class="tax-one">👉 <b>一句話：</b>先付全額，大筆的才辦退稅；回船前在碼頭刷機台，錢之後退回信用卡。<b>小東西就別辦了。</b></div>
-        <ol class="tax-steps">
-          <li><b>結帳時：</b>同一家店、同一天，未稅合計滿 <b>¥5,000</b> 才能辦。跟店員說「免稅」，出示<b>護照（或影本）＋船舶觀光上陸許可書</b>，先付<b>全額</b>，並登記退款方式（建議退回<b>信用卡</b>）。</li>
-          <li><b>回船前（鹿兒島碼頭）：</b>鹿兒島是這趟在日本的最後一站，要在<b>回船前</b>到碼頭的免稅機台刷護照。<b>綠色</b>＝完成；<b>紅色</b>＝帶商品給海關看。</li>
-          <li><b>之後：</b>店家或退稅公司把稅金退回你登記的信用卡等，可能扣手續費，入帳要等一段時間。</li>
-        </ol>
-        <div class="tax-warn">⚠️ <b>同一張收據的東西要全部帶著</b>，少一樣整張都退不了。<br/>⚠️ 已經在日本吃掉、用掉的，要跟海關人員說，不能直接刷機台。<br/>⚠️ 護照如果被船方收走，碼頭有沒有機台、護照怎麼拿，<b>請先問船方</b>。</div>
-        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="jp">🗣️ 給店員看：我要辦免稅</button></div>
-      </div>
+      <div class="pay-strip tax-link" data-goto="tab-tax">🧾 日本退稅：先付全額，回船前在碼頭刷機台，錢之後退回信用卡 ›</div>
       <div class="taxi-banner">
         <strong>🚕 鹿兒島交通：</strong>從郵輪碼頭搭<b>計程車到天文館約 20～30 分鐘、¥3,000 左右</b>，3～4 人分攤最省事。船公司有時會開接駁車到市區（請看船上公告）。<br/>
         ⚠️ <b>悠遊卡、iCash 不能用</b>，路面電車也不收 Suica，請帶日圓現金（電車可刷感應式信用卡）。從碼頭走到電車站要約 30 分鐘，不建議長輩走。<br/>
@@ -1250,19 +1363,9 @@
       <div class="notice red">⚠️ <b>請先確認停哪個港、幾點靠港！</b>旅遊網站整理的 2027 濟州港口分配表顯示：<b>MSC 榮耀號 2027 年都排在南港（江汀港）</b>，1/25、2/25、3/2 的靠港時間是 <b>14:00～22:00</b>。本攻略寫的 10:00～21:00 是舊資料，請以旅行社行程表或前一晚的船上公報為準。若下午 2 點才靠港，景點大約 17:20 關門，只能挑 1～2 個地方。</div>
       <div class="notice yellow">📱 <b>Uber／Kakao T 叫車 App 請在台灣先註冊好、完成手機簡訊驗證</b>，到韓國後可能收不到驗證碼。</div>
       <div class="notice yellow">⚓ 濟州有<strong>北港（濟州港）</strong>與<strong>南港（江汀港）</strong>兩個郵輪碼頭，兩港相距約 1 小時車程。停哪一個請以<strong>前一晚船上公報</strong>為準，再看對應分頁。</div>
+      <div class="pay-strip" data-goto="tab-pay">💳 今天刷：<b>台新 Richart（先切玩旅刷）</b>，選<b>韓元</b>付款｜市場小吃要現金 ›</div>
       <div class="wx-mini" data-wx-mini="jeju" data-goto="tab-live">🌤️ 濟州市天氣讀取中…</div>
-      <div class="tax-card kr">
-        <div class="tax-head">🧾 韓國退稅（2026 新制）<span>結帳時直接扣稅，最簡單</span></div>
-        <div class="tax-one">👉 <b>一句話：</b>結帳時說「Tax Free」、給護照，<b>當場就便宜了</b>。</div>
-        <ol class="tax-steps">
-          <li><b>找標誌：</b>店門口或櫃台有「<b>Tax Free／Tax Refund</b>」標誌（Olive Young、樂天超市、emart 都有）。</li>
-          <li><b>金額：</b>同一家店、<b>同一張收據滿 ₩15,000</b>；未滿 ₩1,000,000 可以當場扣稅（整趟累計 ₩5,000,000 內）。大約便宜 5～8%。</li>
-          <li><b>結帳前：</b>先跟店員說要退稅，出示<b>護照（或影本）＋上陸許可證</b>，店員掃描後直接用扣稅後的價格付款。</li>
-        </ol>
-        <div class="tax-ok">✅ 2026 年 4 月 6 日起，<b>郵輪旅客也能在店裡直接扣稅</b>（以前只能到港口排隊）。濟州市區七星路、蓮洞一帶也有十多個退稅櫃台和機台。</div>
-        <div class="tax-warn">⚠️ 不要留到碼頭才辦，<b>每家店結帳時就扣掉</b>最保險。<br/>⚠️ 不同次結帳的收據不能合併計算。<br/>⚠️ 護照如果被船方收走，要帶什麼證件，<b>請先問船方或店員</b>。</div>
-        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="kr">🗣️ 給店員看：我要退稅</button></div>
-      </div>
+      <div class="pay-strip tax-link" data-goto="tab-tax">🧾 韓國退稅：結帳時說「Tax Free」、給護照，當場就便宜 ›</div>
       <div class="return-timer" data-deadline="2027-03-17T19:30:00+09:00" data-date="03/17"><span>⏱️ 建議回到碼頭 19:30（當地）</span><span class="rt-val">--</span></div>
       <div class="taxi-banner">
         <strong>🚕 濟州島計程車／Uber 車資參考：</strong>一般中型計程車起跳價 <strong>₩4,300（約 NT$100，含前 2km）</strong>，之後每 131m 加 ₩100。用 <strong>Uber（UT）或 Kakao T</strong> 都能直接呼叫一般計程車，北港進市區各點單趟幾乎都在 <strong>₩4,500～8,500（約 NT$105～200）</strong> 之間！
@@ -1351,19 +1454,9 @@
       <div class="notice red">⚠️ <b>請先確認停哪個港、幾點靠港！</b>旅遊網站整理的 2027 濟州港口分配表顯示：<b>MSC 榮耀號 2027 年都排在南港（江汀港）</b>，1/25、2/25、3/2 的靠港時間是 <b>14:00～22:00</b>。本攻略寫的 10:00～21:00 是舊資料，請以旅行社行程表或前一晚的船上公報為準。若下午 2 點才靠港，景點大約 17:20 關門，只能挑 1～2 個地方。</div>
       <div class="notice yellow">📱 <b>Uber／Kakao T 叫車 App 請在台灣先註冊好、完成手機簡訊驗證</b>，到韓國後可能收不到驗證碼。</div>
       <div class="notice yellow">⚓ 濟州有<strong>北港（濟州港）</strong>與<strong>南港（江汀港）</strong>兩個郵輪碼頭。停哪一個請以<strong>前一晚船上公報</strong>為準，再看對應分頁。</div>
+      <div class="pay-strip" data-goto="tab-pay">💳 今天刷：<b>台新 Richart（先切玩旅刷）</b>，選<b>韓元</b>付款｜市場小吃要現金 ›</div>
       <div class="wx-mini" data-wx-mini="seogwipo" data-goto="tab-live">🌤️ 西歸浦天氣讀取中…</div>
-      <div class="tax-card kr">
-        <div class="tax-head">🧾 韓國退稅（2026 新制）<span>結帳時直接扣稅，最簡單</span></div>
-        <div class="tax-one">👉 <b>一句話：</b>結帳時說「Tax Free」、給護照，<b>當場就便宜了</b>。</div>
-        <ol class="tax-steps">
-          <li><b>找標誌：</b>店門口或櫃台有「<b>Tax Free／Tax Refund</b>」標誌（Olive Young、樂天超市、emart 都有）。</li>
-          <li><b>金額：</b>同一家店、<b>同一張收據滿 ₩15,000</b>；未滿 ₩1,000,000 可以當場扣稅（整趟累計 ₩5,000,000 內）。大約便宜 5～8%。</li>
-          <li><b>結帳前：</b>先跟店員說要退稅，出示<b>護照（或影本）＋上陸許可證</b>，店員掃描後直接用扣稅後的價格付款。</li>
-        </ol>
-        <div class="tax-ok">✅ 2026 年 4 月 6 日起，<b>郵輪旅客也能在店裡直接扣稅</b>（以前只能到港口排隊）。濟州市區七星路、蓮洞一帶也有十多個退稅櫃台和機台。</div>
-        <div class="tax-warn">⚠️ 不要留到碼頭才辦，<b>每家店結帳時就扣掉</b>最保險。<br/>⚠️ 不同次結帳的收據不能合併計算。<br/>⚠️ 護照如果被船方收走，要帶什麼證件，<b>請先問船方或店員</b>。</div>
-        <div class="btn-row"><button type="button" class="big-btn light" data-taxphrase="kr">🗣️ 給店員看：我要退稅</button></div>
-      </div>
+      <div class="pay-strip tax-link" data-goto="tab-tax">🧾 韓國退稅：結帳時說「Tax Free」、給護照，當場就便宜 ›</div>
       <div class="return-timer" data-deadline="2027-03-17T19:30:00+09:00" data-date="03/17"><span>⏱️ 建議回到碼頭 19:30（當地）</span><span class="rt-val">--</span></div>
       <div class="taxi-banner">
         <strong>🚕 濟州島南港計程車／Uber 車資參考：</strong>起跳價同樣為 <strong>₩4,300（約 NT$100）</strong>。江汀港往返西歸浦市區（emart、偶來市場、Olive Young）單趟約 <strong>₩5,500～9,500（約 NT$130～220）</strong>；若要跨島去北側濟州市區（UNIQLO／樂天超市）單趟約 50～60 分鐘、車資約 <strong>₩38,000～45,000</strong>。
@@ -1504,6 +1597,74 @@
     </div>
     <div id="albumDays"></div>
   </section>
+  <!-- ================= TAB：緊急求助 ================= -->
+  <section id="tab-sos" class="panel">
+    <div class="card">
+      <h2>🆘 緊急電話 <span class="badge warn">點號碼可以直接撥打</span></h2>
+      <p class="tip-hint" style="margin:0 0 6px;">用台灣門號在國外打電話，會收國際漫遊費。<b>110、112、119 是免費的</b>。</p>
+
+      <div class="sos-group">
+        <h3>🇯🇵 在日本（鹿兒島）</h3>
+        <div class="sos-list">
+          <a class="sos-item red" href="tel:110"><span class="sos-num">110</span><span class="sos-label"><b>警察</b>被偷、被搶、走失</span><span class="sos-call">撥打</span></a>
+          <a class="sos-item red" href="tel:119"><span class="sos-num">119</span><span class="sos-label"><b>救護車、火警</b>受傷、急病</span><span class="sos-call">撥打</span></a>
+          <a class="sos-item" href="tel:05038162787"><span class="sos-num">050-3816-2787</span><span class="sos-label"><b>日本旅客熱線</b>24 小時，<b>可說中文</b></span><span class="sos-call">撥打</span></a>
+          <a class="sos-item" href="tel:09019229740"><span class="sos-num">090-1922-9740</span><span class="sos-label"><b>台灣駐福岡辦事處</b>急難救助專線（24 小時）</span><span class="sos-call">撥打</span></a>
+        </div>
+      </div>
+
+      <div class="sos-group">
+        <h3>🇰🇷 在韓國（濟州）</h3>
+        <div class="sos-list">
+          <a class="sos-item red" href="tel:112"><span class="sos-num">112</span><span class="sos-label"><b>警察</b>被偷、被搶、走失</span><span class="sos-call">撥打</span></a>
+          <a class="sos-item red" href="tel:119"><span class="sos-num">119</span><span class="sos-label"><b>救護車、火警</b>受傷、急病</span><span class="sos-call">撥打</span></a>
+          <a class="sos-item" href="tel:0221330"><span class="sos-num">02-1330</span><span class="sos-label"><b>韓國旅遊熱線</b>24 小時，<b>可說中文</b>，也能幫忙翻譯</span><span class="sos-call">撥打</span></a>
+          <a class="sos-item" href="tel:01045377961"><span class="sos-num">010-4537-7961</span><span class="sos-label"><b>台灣駐釜山辦事處</b>（管濟州）急難救助專線</span><span class="sos-call">撥打</span></a>
+        </div>
+      </div>
+
+      <div class="sos-group">
+        <h3>🇹🇼 打回台灣：外交部緊急聯絡中心（24 小時）</h3>
+        <div class="sos-list">
+          <a class="sos-item" href="tel:+886800085095"><span class="sos-num">+886-800-085-095</span><span class="sos-label"><b>在日本、韓國都能打</b>（要付國際電話費）</span><span class="sos-call">撥打</span></a>
+        </div>
+      </div>
+      <p class="tip-hint">駐外辦事處的急難專線只用在車禍、搶劫、生命危險等緊急狀況；護照、簽證等一般問題請在上班時間打辦公室電話。電話號碼取自外交部、日本觀光局、韓國觀光公社公告（2026/12 查詢）。</p>
+    </div>
+
+    <div class="card">
+      <h2>🧓 走失了怎麼辦？ <span class="badge teal">給當地人看</span></h2>
+      <p class="tip-hint" style="margin:0 0 8px;">如果和家人走散，<b>不要亂走</b>，找警察、店員或路人，按下面的按鈕，把手機拿給對方看。先在下方填好家人電話，卡片上就會自動顯示。</p>
+      <div class="form-grid">
+        <div class="field"><label>家人姓名</label><input id="lostName" placeholder="例如：王小明（兒子）" /></div>
+        <div class="field"><label>家人手機（要加國碼，例如 +886-912-345-678）</label><input id="lostPhone" inputmode="tel" placeholder="+886-9xx-xxx-xxx" /></div>
+      </div>
+      <div class="saved-hint" id="lostSaved"></div>
+      <div class="btn-row">
+        <button type="button" class="big-btn red" data-lost="jp">🇯🇵 在鹿兒島走失</button>
+        <button type="button" class="big-btn red" data-lost="krn">🇰🇷 在濟州市（北港）走失</button>
+        <button type="button" class="big-btn red" data-lost="krs">🇰🇷 在西歸浦（南港）走失</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💊 藥局溝通卡 <span class="badge">點一下放大給藥師看</span></h2>
+      <p class="tip-hint" style="margin:0 0 8px;">船上醫務室收費很高；小病痛可以在岸上的藥局（日本：ドラッグストア；韓國：약국）買藥。慢性病的藥請從台灣帶足。</p>
+      <div class="driver-section-title">🇯🇵 日本藥局</div>
+      <div class="driver-grid" id="pharmaJP"></div>
+      <div class="driver-section-title">🇰🇷 韓國藥局</div>
+      <div class="driver-grid" id="pharmaKR"></div>
+    </div>
+
+    <div class="card">
+      <h2>🩺 家人健康資料 <span class="badge warn">只存在這支手機</span></h2>
+      <p class="tip-hint" style="margin:0 0 6px;">看醫生或叫救護車時可以直接給對方看。資料只存在這支手機；按「下載含照片的離線版」時會一起存進檔案，傳給家人前請確認。</p>
+      <div id="healthList"></div>
+      <div class="btn-row"><button type="button" class="big-btn light" id="addPerson">＋ 新增一位家人</button></div>
+      <div class="saved-hint" id="healthSaved"></div>
+    </div>
+  </section>
+
 </main>
 
 <!-- 相簿全螢幕瀏覽 -->
@@ -1729,7 +1890,18 @@
     'jejus-1': { label: 'emart 西歸浦店', q: '이마트 서귀포점' },
     'jejus-2': { label: '天地淵瀑布', q: '천지연폭포' },
     'jejus-3': { label: '西歸浦每日偶來市場', q: '서귀포매일올레시장' },
-    'jejus-4': { label: 'Olive Young 西歸浦', q: '올리브영 서귀포' }
+    'jejus-4': { label: 'Olive Young 西歸浦', q: '올리브영 서귀포' },
+    'rest-0': { label: "市集自助餐廳 Marketplace Buffet", q: "MSC Bellissima Marketplace Buffet" },
+    'rest-1': { label: "海王餐廳 Posidonia", q: "MSC Bellissima Posidonia" },
+    'rest-2': { label: "櫻桃餐廳 Il Ciliegio／Le Cerisier", q: "MSC Bellissima Il Ciliegio／Le Cerisier" },
+    'rest-3': { label: "燈塔餐廳 Lighthouse", q: "MSC Bellissima Lighthouse" },
+    'rest-4': { label: "美式牛排屋 Butcher's Cut", q: "MSC Bellissima Butcher's Cut" },
+    'rest-5': { label: "海渡鐵板燒 Kaito Teppanyaki", q: "MSC Bellissima Kaito Teppanyaki" },
+    'rest-6': { label: "海渡壽司吧 Kaito Sushi Bar", q: "MSC Bellissima Kaito Sushi Bar" },
+    'rest-7': { label: "墨西哥小館 Hola! Tacos", q: "MSC Bellissima Hola! Tacos" },
+    'rest-8': { label: "海中閣火鍋 Sea Pavilion", q: "MSC Bellissima Sea Pavilion" },
+    'rest-9': { label: "Jean-Philippe 巧克力工坊＆咖啡", q: "MSC Bellissima 巧克力工坊＆咖啡" },
+    'deckplan-0': { label: '官方甲板平面圖（自己的截圖）', q: 'MSC Bellissima deck plan' }
   };
   // Google 地圖搜尋關鍵字（用當地語言，搜尋最準）
   const mapQuery = {
@@ -1805,9 +1977,10 @@
         img.remove();
       }
     });
-    const n = Object.keys(photos).filter(k => photoMeta[k]).length;
+    if (window.__afterPhotos) window.__afterPhotos();
+    const n = Object.keys(photos).filter(k => photoMeta[k] && !k.startsWith('rest-') && !k.startsWith('deckplan')).length;
     const c = document.getElementById('photoCount');
-    if (c) c.textContent = `目前已加入 ${n} / ${Object.keys(photoMeta).length} 張景點照片`;
+    if (c) c.textContent = `目前已加入 ${n} / 14 張景點照片`;
   }
 
   // 縮圖：最長邊 1000px、JPEG 品質 0.75，避免檔案過大
@@ -1874,12 +2047,12 @@
     kagoshima: [
       {
         title: '★ 起點：鹿兒島海洋港（Marine Port Kagoshima）',
-        tags: ['靠港 07:00', '啟航 17:00', '計程車起跳 ¥770'],
+        tags: ['靠港 07:00', '啟航 17:00', '計程車到市區約 ¥3,000'],
         intro: '郵輪停靠於鹿兒島市區南側的海洋港專用碼頭。出關後有計程車排班區與付費接駁巴士；若 3～4 人同行，直接搭計程車進天文館約 20～30 分鐘、¥3,000 左右，比等接駁車更省時間。回程熱門地點可能不好叫車，請提早出發，並出示「給司機看」頁的日文碼頭卡。',
         items: [
-          { name: '回船時間提醒', desc: '表定 17:00 啟航，務必最遲於 15:45 前在市區上車返回港口，預留出境查驗時間。' },
+          { name: '回船時間提醒', desc: '表定 17:00 啟航，務必最遲於 15:45 前在市區上車返回港口，預留出境查驗與免稅機台確認的時間（實際最後登船時間以船上公告為準）。' },
           { name: '下雨或想輕鬆一點', desc: '櫻島渡輪碼頭旁的鹿兒島水族館（io World）是室內景點，適合下雨天；天文館商店街也有遮雨棚。從水族館走到天文館約 1.2 公里，長輩可搭計程車。' },
-          { name: '退稅新制（2026/11/1 起）', desc: '先付全額，回船前在鹿兒島碼頭的免稅機台刷護照確認，之後退回信用卡。詳見分頁上方的退稅說明卡。' }
+          { name: '退稅新制（2026/11/1 起）', desc: '先付全額，回船前在鹿兒島碼頭的免稅機台刷護照確認，之後退回信用卡。詳見「🧾 退稅」分頁。' }
         ]
       },
       {
@@ -1920,7 +2093,7 @@
         intro: '停靠濟州北港出關就是舊濟州市區，所有逛街點都在 15 分鐘車程內。可用 Uber（UT）或現場排班計程車，單趟車資大多落在 ₩4,500～8,000（約 NT$105～190）。',
         items: [
           { name: '回船時間提醒', desc: '21:00 啟航，建議最遲於 19:30 前從新濟州或東門市場搭車返回碼頭。' },
-          { name: '韓國退稅貼士', desc: '標示 Tax Free／Tax Refund 的店家，同一張收據滿 ₩15,000 結帳時就能直接扣稅（2026/4/6 起郵輪旅客也適用）。出示護照（或影本＋上陸許可證），詳見分頁上方的退稅說明卡。' }
+          { name: '韓國退稅貼士', desc: '標示 Tax Free／Tax Refund 的店家，同一張收據滿 ₩15,000 結帳時就能直接扣稅（2026/4/6 起郵輪旅客也適用）。出示護照（或影本＋上陸許可證），詳見「🧾 退稅」分頁。' }
         ]
       },
       {
@@ -2011,6 +2184,8 @@
     ]
   };
 
+  spotModals.rest = [{"title": "市集自助餐廳 Marketplace Buffet", "tags": ["15 樓", "免費", "約 05:30～凌晨 01:00"], "intro": "船上最大的免費自助餐廳，早餐、午餐、晚餐、宵夜都有，供餐時間最長。全天有熱水和飲水機，可以帶空水壺來裝。登船日中午和大家剛回船的時段最擠，錯開 30 分鐘會比較好。", "items": [{"name": "特色", "desc": "披薩、義大利麵、烤肉、沙拉、水果、甜點、亞洲菜色，現場還有起司製作區。"}, {"name": "長輩小提醒", "desc": "後段取餐區通常人比較少；晚上部分區域會陸續關閉，宵夜以披薩、水果、簡單熱食為主。"}, {"name": "資料說明", "desc": "免費餐廳資訊整理自郵輪網站與旅遊媒體，實際以船上公告為準。"}]}, {"title": "海王餐廳 Posidonia", "tags": ["5 樓船尾", "免費", "單點套餐，每天換菜單"], "intro": "4 間免費主餐廳之一，船尾的大型餐廳。早餐、午餐通常就在這裡開放（不用照房卡時段），晚餐則依房卡上指定的餐廳和時段入座。", "items": [{"name": "怎麼點", "desc": "服務生送上當天菜單，前菜、湯、主菜、甜點各選一樣；吃不夠可以再點，不用加錢。"}, {"name": "長輩小提醒", "desc": "晚餐遲到約 15 分鐘可能就不能進場，請準時；菜色偏清淡，可以跟服務生要胡椒鹽。"}, {"name": "資料說明", "desc": "免費餐廳資訊整理自郵輪網站與旅遊媒體，實際以船上公告為準。"}]}, {"title": "櫻桃餐廳 Il Ciliegio／Le Cerisier", "tags": ["6 樓船尾", "免費", "古典歐式"], "intro": "免費主餐廳，由兩個相連的用餐區組成（中間是酒窖走道），名字都是「櫻桃」的意思。菜單和其他主餐廳相同，差在位置和裝潢。", "items": [{"name": "特色", "desc": "紅色座椅、圓形海景窗，晚餐依房卡時段入座。"}, {"name": "怎麼看是不是你的餐廳", "desc": "房卡或登船文件上會寫餐廳名稱和用餐時段。"}, {"name": "資料說明", "desc": "免費餐廳資訊整理自郵輪網站與旅遊媒體，實際以船上公告為準。"}]}, {"title": "燈塔餐廳 Lighthouse", "tags": ["6 樓船尾", "免費", "船尾大窗景"], "intro": "免費主餐廳，船尾有一大片窗戶，可以看到船行駛後的浪花。菜單和其他主餐廳相同。", "items": [{"name": "特色", "desc": "地中海式料理，每天換菜單；有時用於較彈性的用餐方案。"}, {"name": "長輩小提醒", "desc": "想換用餐時段，盡早到 5 樓主餐廳詢問。"}, {"name": "資料說明", "desc": "免費餐廳資訊整理自郵輪網站與旅遊媒體，實際以船上公告為準。"}]}, {"title": "美式牛排屋 Butcher's Cut", "tags": ["7 樓船中", "付費", "三道式套餐"], "intro": "船上人氣最高的付費餐廳，美式牛排館，使用安格斯牛肉。台灣出發航次的三道式套餐（前菜或湯、主菜、甜點各選一）在 2024 年約每人 US$47，另加 15% 服務費；國外航線近年約 US$55～60。", "items": [{"name": "招牌菜", "desc": "紐約客牛排（14 盎司）、菲力牛排（8 盎司）、鮮蝦雞尾酒、熔岩巧克力蛋糕、紐約起司蛋糕；配菜如奶油玉米、洋蔥圈。"}, {"name": "早午餐", "desc": "2024 年曾有 10:00～14:00 早午餐，一份主菜＋一杯飲料約 US$12。"}, {"name": "小提醒", "desc": "牛排建議點五分熟；最好先預約。價格以船上 App 或現場菜單為準。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}, {"title": "海渡鐵板燒 Kaito Teppanyaki", "tags": ["7 樓船中", "付費", "約 30 個座位"], "intro": "日式鐵板燒，主廚在你面前現場料理，還會表演，很熱鬧。2024 年有三種套餐約每人 US$34／44／64（另加 15% 服務費），2025 年媒體報導約 US$50 的套餐。不包含在特色餐廳套裝方案內。", "items": [{"name": "吃什麼", "desc": "天婦羅、鐵板鮮蝦、鮮魚、牛排、炒飯等。"}, {"name": "其他", "desc": "另有素食套餐、兒童套餐。座位少，建議上船後盡早預約。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}, {"title": "海渡壽司吧 Kaito Sushi Bar", "tags": ["7 樓船中", "付費", "約 26 個座位"], "intro": "和鐵板燒同一區的壽司吧，日式現代裝潢。2024 年的固定套餐約每人 US$32（另加 15% 服務費），也有單點菜單。", "items": [{"name": "吃什麼", "desc": "握壽司、生魚片、卷壽司、日式小菜。"}, {"name": "小提醒", "desc": "包含在 3 間、4 間的特色餐廳套裝方案裡。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}, {"title": "墨西哥小館 Hola! Tacos", "tags": ["6 樓船中（榮耀大道）", "付費", "吃到飽"], "intro": "在 6 樓榮耀大道上，拉丁美洲風格的繽紛小館。2024 年吃到飽約每人 US$17.99，加 15% 服務費約 US$20.69，是最便宜的付費餐廳。", "items": [{"name": "吃什麼", "desc": "塔可餅、捲餅、玉米片配莎莎醬、墨式玉米粽。"}, {"name": "小提醒", "desc": "塔可很容易吃飽，吃到飽不一定划算；包含在 3 間、4 間的特色餐廳套裝方案裡。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}, {"title": "海中閣火鍋 Sea Pavilion", "tags": ["15 樓船中（自助餐廳旁）", "付費", "中式火鍋"], "intro": "由名廚梁子庚設計的中式火鍋餐廳，據說只有榮耀號亞洲航線才有。2025 年媒體報導吃到飽約每人 US$28，也有人分享人均約 US$35 以上。", "items": [{"name": "吃什麼", "desc": "多種湯底（有麻辣）、海鮮、肉片、蔬菜、創意前菜。"}, {"name": "小提醒", "desc": "包含在 2 間、4 間的特色餐廳套裝方案裡；網友評價兩極，喜歡吃火鍋的長輩可以試試。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}, {"title": "Jean-Philippe 巧克力工坊＆咖啡", "tags": ["6 樓", "付費（單點）", "甜點、咖啡"], "intro": "法國甜點大師的巧克力工坊，賣巧克力、馬卡龍、可麗餅、冰淇淋和咖啡。不包含在飲料方案內。", "items": [{"name": "價格參考（2024）", "desc": "巧克力每顆約 US$2.5；馬卡龍每顆約 US$2.6，4 顆約 US$11.6；巧克力禮盒 9 顆約 US$22.9。"}, {"name": "小提醒", "desc": "適合下午逛榮耀大道時坐下來休息。"}, {"name": "資料說明", "desc": "價格整理自 2024～2025 年台灣部落客與媒體的榮耀號實際用餐紀錄，2027 年可能調整，請以船上 MSC for Me App 與現場菜單為準。"}]}];
+
   // Modal & Pin Sync Logic
   const modal = document.getElementById('spotModal');
   const modalTitle = document.getElementById('modalTitle');
@@ -2049,12 +2224,12 @@
       <div class="modal-tag-list">${tagsHtml}</div>
       ${mapQuery[`${group}-${idx}`] ? `<div class="gmap-row"><a class="gmap-btn solid" href="${gmapUrl(mapQuery[`${group}-${idx}`])}" target="_blank" rel="noopener">📍 Google 地圖</a></div>` : ''}
       <p style="margin:0 0 10px;color:#1e293b;">${data.intro}</p>
-      <strong style="color:#0f2744;font-size:0.92rem;">🛍️ 本站必買・必看重點：</strong>
+      <strong style="color:#0f2744;font-size:0.92rem;">${group === 'rest' ? '🍽️ 特色與價格：' : '🛍️ 本站必買・必看重點：'}</strong>
       <div class="buy-grid">${itemsHtml}</div>
       <div class="modal-nav-bar">
-        <button type="button" class="modal-nav-btn" id="prevSpotBtn" ${hasPrev ? '' : 'disabled'}>← 上一個景點</button>
+        <button type="button" class="modal-nav-btn" id="prevSpotBtn" ${hasPrev ? '' : 'disabled'}>${group === 'rest' ? '← 上一間' : '← 上一個景點'}</button>
         <span class="modal-nav-pos">${idx + 1} / ${list.length}</span>
-        <button type="button" class="modal-nav-btn" id="nextSpotBtn" ${hasNext ? '' : 'disabled'}>下一個景點 →</button>
+        <button type="button" class="modal-nav-btn" id="nextSpotBtn" ${hasNext ? '' : 'disabled'}>${group === 'rest' ? '下一間 →' : '下一個景點 →'}</button>
       </div>
     `;
     modal.classList.add('open');
@@ -3157,6 +3332,7 @@
     }
     function flash(id, msg) { const el = document.getElementById(id); if (!el) return; el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(() => el.textContent = '', 2500); }
     window.__notesData = () => notes;
+    window.__notesSave = () => save();
 
     // ===================== 走失卡 =====================
     const nameEl = document.getElementById('lostName'), phoneEl = document.getElementById('lostPhone');
@@ -3300,7 +3476,7 @@
     // ===================== 自訂分頁順序 =====================
     const nav = document.getElementById('tabNav');
     const allBtns = () => [...nav.querySelectorAll('button[data-target]')];
-    const DEFAULT_ORDER = ['tab-ship', 'tab-sos', 'tab-live', 'tab-pkg', 'tab-kagoshima', 'tab-jeju-n', 'tab-jeju-s', 'tab-driver', 'tab-money', 'tab-album'];
+    const DEFAULT_ORDER = ['tab-ship', 'tab-pack', 'tab-deck', 'tab-pkg', 'tab-pay', 'tab-tax', 'tab-live', 'tab-kagoshima', 'tab-jeju-n', 'tab-jeju-s', 'tab-driver', 'tab-money', 'tab-album', 'tab-sos'];
     function applyOrder(order) {
       const map = Object.fromEntries(allBtns().map(b => [b.dataset.target, b]));
       const seq = [...order.filter(t => map[t]), ...DEFAULT_ORDER.filter(t => !order.includes(t))];
@@ -3390,6 +3566,62 @@
       showDriverFullscreen('🇰🇷 退稅溝通卡', '택스 리펀드(즉시 환급) 해 주세요.<br/><span style="font-size:1.2rem;">크루즈 승객입니다. 여권(사본)과 관광상륙허가서가 있습니다.</span>', 'Tax refund hae juseyo.', '請幫我辦即時退稅。我是郵輪旅客，有護照（影本）和觀光上陸許可證。', null, '請給店員看');
     }
   }));
+</script>
+
+<script>
+  // ===== v19：「請用當地幣別」卡 + 付款提示條點擊 =====
+  document.querySelectorAll('[data-dcc]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.dcc === 'jp') showDriverFullscreen('🇯🇵 刷卡幣別', '日本円で決済してください。<br/><span style="font-size:1.2rem;">台湾ドルにはしないでください。</span>', 'Nihon-en de kessai shite kudasai.', '請用日幣結帳，不要換成台幣。', null, '請給店員看');
+    else showDriverFullscreen('🇰🇷 刷卡幣別', '원화로 결제해 주세요.<br/><span style="font-size:1.2rem;">대만 달러로 바꾸지 마세요.</span>', 'Wonhwa-ro gyeolje hae juseyo.', '請用韓元結帳，不要換成台幣。', null, '請給店員看');
+  }));
+  document.querySelectorAll('.pay-strip[data-goto]').forEach(el => el.addEventListener('click', () => {
+    const btn = document.querySelector(`#tabNav button[data-target="${el.dataset.goto}"]`); if (btn) btn.click();
+  }));
+</script>
+
+<script>
+  // ===== v23：樓層表點餐廳、甲板圖截圖、行李清單 =====
+  (function () {
+    document.querySelectorAll('[data-rest]').forEach(el => {
+      const open = (e) => { e.stopPropagation(); openSpotModal('rest', Number(el.dataset.rest)); };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); });
+    });
+
+    const shot = document.getElementById('deckShot');
+    function renderShot() { if (shot) shot.innerHTML = heroHTML('deckplan', 0); }
+    window.__afterPhotos = renderShot;
+    renderShot();
+
+    const notes = window.__notesData ? window.__notesData() : { };
+    notes.pack = notes.pack || {};
+    const boxes = [...document.querySelectorAll('[data-pk]')];
+    function update() {
+      let done = 0;
+      boxes.forEach(b => { b.closest('.pk-item').classList.toggle('done', b.checked); if (b.checked) done++; });
+      document.querySelectorAll('[data-pk-group]').forEach(g => {
+        const bs = [...g.querySelectorAll('[data-pk]')];
+        g.querySelector('.pk-count').textContent = `${bs.filter(b => b.checked).length}/${bs.length}`;
+      });
+      document.getElementById('pkTotal').textContent = `${done} / ${boxes.length}`;
+      document.getElementById('pkBar').style.width = (done / boxes.length * 100).toFixed(0) + '%';
+    }
+    boxes.forEach(b => {
+      b.checked = !!notes.pack[b.dataset.pk];
+      b.addEventListener('change', () => {
+        if (b.checked) notes.pack[b.dataset.pk] = 1; else delete notes.pack[b.dataset.pk];
+        if (window.__notesSave) window.__notesSave();
+        update();
+      });
+    });
+    document.getElementById('pkReset').addEventListener('click', () => {
+      if (!confirm('確定要把行李清單全部取消勾選？')) return;
+      notes.pack = {}; boxes.forEach(b => b.checked = false);
+      if (window.__notesSave) window.__notesSave();
+      update();
+    });
+    update();
+  })();
 </script>
 
 </body>
