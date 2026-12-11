@@ -838,6 +838,42 @@
   .pk-item input { flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: var(--teal); }
   .pk-item.done span { color: var(--muted); text-decoration: line-through; }
 
+  /* ===== v24：購物 ===== */
+  .shop-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .shop-sum div { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+  .shop-sum small { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+  .shop-sum b { font-size: 1.05rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .shop-filter { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .shop-filter button { border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .shop-filter button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .shop-card { text-align: left; border: 1.5px solid var(--border); border-top: 5px solid #e11d48; border-radius: 12px; background: #fff; padding: 10px; cursor: pointer; font-family: inherit; }
+  .shop-card.kr { border-top-color: var(--teal); }
+  .shop-card b { display: block; font-size: 0.98rem; color: var(--navy); line-height: 1.3; }
+  .shop-card small { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+  .shop-card .cnt { display: inline-block; margin-top: 6px; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 8px; font-size: 0.74rem; font-weight: 800; }
+  .shop-back { border: none; background: #f1f5f9; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; margin-bottom: 8px; }
+  .shop-member-img { display: block; width: 100%; max-height: 260px; object-fit: contain; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; }
+  .shop-form { display: flex; gap: 8px; align-items: stretch; }
+  .shop-photo-pick { flex: 0 0 86px; border: 2px dashed #94a3b8; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.6rem; color: #475569; cursor: pointer; overflow: hidden; background: #f8fafc; min-height: 120px; }
+  .shop-photo-pick span { font-size: 0.78rem; font-weight: 700; }
+  .shop-photo-pick img { width: 100%; height: 100%; object-fit: cover; }
+  .shop-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .shop-fields input, .shop-fields select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; font-family: inherit; }
+  .shop-fields select { width: auto; }
+  .shop-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .shop-item img, .shop-item .noimg { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; cursor: pointer; }
+  .shop-item .info { flex: 1; min-width: 0; }
+  .shop-item .info b { display: block; font-size: 0.98rem; }
+  .shop-item .info span { display: block; font-size: 0.84rem; color: var(--muted); }
+  .shop-item .info .pr { color: var(--navy); font-weight: 800; }
+  .shop-item.got .info b { text-decoration: line-through; color: var(--muted); }
+  .shop-item .acts { display: flex; flex-direction: column; gap: 4px; }
+  .shop-item .acts button { border: none; border-radius: 8px; padding: 7px 9px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+  .shop-item .got-btn { background: #dcfce7; color: #166534; }
+  .shop-item .del-btn { background: #fee2e2; color: #b91c1c; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -901,6 +937,8 @@
 <script id="embedded-album" type="application/json">{}</script>
 <!-- 記帳、健康資料與走失卡資料，下載離線版時會寫入這裡 -->
 <script id="embedded-notes" type="application/json">{}</script>
+<!-- 購物清單與會員條碼，下載離線版時會寫入這裡 -->
+<script id="embedded-shop" type="application/json">{}</script>
 </head>
 <body>
 
@@ -951,6 +989,7 @@
   <button data-target="tab-jeju-n">🇰🇷 濟州（北港）</button>
   <button data-target="tab-jeju-s">🇰🇷 濟州（南港）</button>
   <button data-target="tab-driver">🚕 給司機看</button>
+  <button data-target="tab-shop">🛍️ 購物</button>
   <button data-target="tab-money">💰 記帳</button>
   <button data-target="tab-album">📸 每日相簿</button>
   <button data-target="tab-sos">🆘 緊急求助</button>
@@ -1553,6 +1592,53 @@
       <div class="driver-grid" id="driverGridPhrases"></div>
     </div>
   </section>
+  <!-- ================= TAB：購物 ================= -->
+  <section id="tab-shop" class="panel">
+    <div class="card" id="shopHome">
+      <h2>🛍️ 購物清單 <span class="badge teal">點商店看推薦</span></h2>
+      <div class="shop-sum" id="shopSum"></div>
+      <div class="shop-filter" id="shopFilter">
+        <button type="button" class="on" data-f="all">全部</button>
+        <button type="button" data-f="jp">🇯🇵 鹿兒島</button>
+        <button type="button" data-f="kr">🇰🇷 濟州</button>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <p class="tip-hint">推薦商品是常見的人氣品項，價格與庫存以現場為準。自己新增的商品、照片和會員條碼只存在這支手機；按「下載含照片的離線版」時會一起存進檔案。</p>
+    </div>
+
+    <div class="card" id="shopStore" style="display:none;">
+      <button type="button" class="shop-back" id="shopBack">← 回到商店列表</button>
+      <h2 id="shopTitle"></h2>
+      <div class="tip-hint" id="shopWhere" style="margin:0 0 8px;"></div>
+      <div class="btn-row" id="shopLinks" style="margin:0 0 6px;"></div>
+
+      <h3>⭐ 推薦商品</h3>
+      <div class="buy-grid" id="shopRec"></div>
+
+      <div id="shopMemberWrap">
+        <h3>💳 會員條碼</h3>
+        <p class="tip-hint" style="margin:0 0 6px;">把店家 App 裡的會員條碼<b>截圖</b>上傳，結帳時點一下放大給店員掃。有些 App 的條碼每隔幾分鐘會換，截圖可能掃不到，以 App 為準。</p>
+        <div id="shopMember"></div>
+      </div>
+
+      <h3>📝 我想買的東西</h3>
+      <div class="shop-form">
+        <div class="shop-photo-pick" id="shopPick">📷<span>加照片</span></div>
+        <div class="shop-fields">
+          <input id="shopName" placeholder="品名，例如：休足時間貼布" />
+          <div style="display:flex;gap:6px;">
+            <input id="shopPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="查到的價格" style="flex:1;min-width:0;" />
+            <select id="shopCur"><option value="JPY">¥ 日幣</option><option value="KRW">₩ 韓元</option><option value="TWD">NT$ 台幣</option><option value="USD">US$ 美元</option></select>
+          </div>
+          <input id="shopNote" placeholder="備註（數量、幫誰買、哪裡看到的）" />
+        </div>
+      </div>
+      <div class="exp-preview" id="shopPreview"></div>
+      <div class="btn-row"><button type="button" class="big-btn" id="shopAdd">＋ 加到清單</button></div>
+      <div id="shopList"></div>
+    </div>
+  </section>
+
   <!-- ================= TAB：記帳 ================= -->
   <section id="tab-money" class="panel">
     <div class="card">
@@ -2371,6 +2457,8 @@
     clone.querySelector('#embedded-photos').textContent = JSON.stringify(embed);
     if (window.__liveData) clone.querySelector('#embedded-live').textContent = JSON.stringify(window.__liveData());
     if (window.__albumData) clone.querySelector('#embedded-album').textContent = JSON.stringify(window.__albumData());
+    if (window.__shopData) clone.querySelector('#embedded-shop').textContent = JSON.stringify(window.__shopData());
+    ['shopGrid', 'shopRec', 'shopMember', 'shopList', 'shopSum'].forEach(id => { const el = clone.querySelector('#' + id); if (el) el.innerHTML = ''; });
     if (window.__notesData) clone.querySelector('#embedded-notes').textContent = JSON.stringify(window.__notesData()).replace(/</g, '\\u003c');
     ['healthList', 'expList', 'expTotals', 'pharmaJP', 'pharmaKR'].forEach(id => {
       const el = clone.querySelector('#' + id); if (el) el.innerHTML = '';
@@ -3476,7 +3564,7 @@
     // ===================== 自訂分頁順序 =====================
     const nav = document.getElementById('tabNav');
     const allBtns = () => [...nav.querySelectorAll('button[data-target]')];
-    const DEFAULT_ORDER = ['tab-ship', 'tab-pack', 'tab-deck', 'tab-pkg', 'tab-pay', 'tab-tax', 'tab-live', 'tab-kagoshima', 'tab-jeju-n', 'tab-jeju-s', 'tab-driver', 'tab-money', 'tab-album', 'tab-sos'];
+    const DEFAULT_ORDER = ['tab-ship', 'tab-pack', 'tab-deck', 'tab-pkg', 'tab-pay', 'tab-tax', 'tab-live', 'tab-kagoshima', 'tab-jeju-n', 'tab-jeju-s', 'tab-driver', 'tab-shop', 'tab-money', 'tab-album', 'tab-sos'];
     function applyOrder(order) {
       const map = Object.fromEntries(allBtns().map(b => [b.dataset.target, b]));
       const seq = [...order.filter(t => map[t]), ...DEFAULT_ORDER.filter(t => !order.includes(t))];
@@ -3621,6 +3709,179 @@
       update();
     });
     update();
+  })();
+</script>
+
+<script>
+  // ===================== v24：購物（推薦商品、會員條碼、自己的購物清單）=====================
+  (function () {
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = (m) => { if (typeof showToast === 'function') showToast(m); };
+    const fromSpot = (g, i) => (spotModals[g] && spotModals[g][i]) ? spotModals[g][i].items.map(x => [x.name, x.desc]) : [];
+    const STORES = [
+      { id: 'tenmonkan', c: 'jp', name: '天文館商店街', sub: '伴手禮・甜點・白熊冰', where: '鹿兒島市中心有頂棚的商店街，離碼頭計程車約 20～30 分鐘。', rec: () => fromSpot('kagoshima', 1), map: '天文館 アーケード 鹿児島', tab: 'tab-kagoshima' },
+      { id: 'donki', c: 'jp', name: '唐吉訶德（天文館）', sub: '藥妝・零食・雜貨', member: true, where: '在天文館商店街附近，營業時間長，東西多、價格便宜，退稅櫃台常要排隊。', map: 'ドン・キホーテ 天文館', tab: 'tab-kagoshima',
+        rec: () => [['日本限定零食', 'KitKat 地區限定口味、薯條三兄弟類零食、日本限定泡麵（注意：有肉塊的泡麵不能帶回台灣）。'], ['藥妝', '面膜、防曬、卸妝油、眼藥水等；藥品帶回台灣有種類和數量限制，不要買太多。'], ['雜貨', '保溫瓶、文具、旅行收納小物。']] },
+      { id: 'drug', c: 'jp', name: '藥妝店（松本清・大國）', sub: '藥妝・保養', member: true, where: '天文館、鹿兒島中央站周邊都有。', map: 'マツモトキヨシ 天文館', tab: 'tab-kagoshima',
+        rec: () => [['保養與防曬', '日系防曬乳、化妝水、乳液、面膜。'], ['貼布與日用品', '足部舒緩貼布、暖暖包、眼罩。'], ['藥品提醒', '日本藥品帶回台灣有種類與數量限制，購買前請先確認關務署規定。']] },
+      { id: 'amu', c: 'jp', name: 'AMU PLAZA（鹿兒島中央站）', sub: 'UNIQLO・無印・車站伴手禮', member: true, where: '和 JR 鹿兒島中央站相連的百貨。', rec: () => fromSpot('kagoshima', 2), map: 'アミュプラザ鹿児島', tab: 'tab-kagoshima' },
+      { id: 'senganen', c: 'jp', name: '仙巖園', sub: '兩棒餅・薩摩切子', where: '可眺望櫻島的庭園，園內有茶屋和精品店。', rec: () => fromSpot('kagoshima', 3), map: '仙巌園 鹿児島', tab: 'tab-kagoshima' },
+      { id: 'oliveyoung', c: 'kr', name: 'Olive Young', sub: '韓國美妝保養', member: true, where: '濟州市（東門市場、蓮洞）和西歸浦（偶來市場附近）都有。滿 ₩15,000 可當場退稅。', rec: () => fromSpot('jejun', 2), map: '올리브영 제주', tab: 'tab-jeju-n' },
+      { id: 'lotte', c: 'kr', name: '樂天超市＋4F 無印', sub: '零食・泡麵・海苔', member: true, where: '新濟州蓮洞，北港出發較近。', rec: () => fromSpot('jejun', 4), map: '롯데마트 제주점', tab: 'tab-jeju-n' },
+      { id: 'emart', c: 'kr', name: 'emart 西歸浦店', sub: '零食・泡麵・日用品', member: true, where: '離南港（江汀）最近的大型超市。', rec: () => fromSpot('jejus', 1), map: '이마트 서귀포점', tab: 'tab-jeju-s' },
+      { id: 'uniqlo', c: 'kr', name: 'UNIQLO 濟州', sub: '服飾・濟州限定 UT', member: true, where: '濟州市區，二徒店、道南店。', rec: () => fromSpot('jejun', 3), map: '유니클로 제주', tab: 'tab-jeju-n' },
+      { id: 'dongmun', c: 'kr', name: '東門市場', sub: '橘子點心・小吃', where: '濟州市最大的傳統市場，小吃攤多半收現金。', rec: () => fromSpot('jejun', 1), map: '제주동문시장', tab: 'tab-jeju-n' },
+      { id: 'olle', c: 'kr', name: '西歸浦每日偶來市場', sub: '橘子伴手禮・小吃', where: '西歸浦市中心的室內市場，建議排最後一站。', rec: () => fromSpot('jejus', 3), map: '서귀포매일올레시장', tab: 'tab-jeju-s' }
+    ];
+    const SYM = { JPY: '¥', KRW: '₩', TWD: 'NT$', USD: 'US$' };
+    const rates = () => { try { return window.__liveData().fx.rates; } catch (e) { return { USD: 1, TWD: 32, JPY: 158, KRW: 1430 }; } };
+    const toTWD = (v, c) => { const r = rates(); return v / r[c] * r.TWD; };
+    const money = (v, c) => SYM[c] + Number(v).toLocaleString('en-US', { maximumFractionDigits: c === 'USD' ? 2 : 0 });
+
+    // ---- 儲存：IndexedDB（照片比較大）＋檔案內嵌 ----
+    let items = [];   // {id, store, kind:'item'|'member', name, price, cur, note, photo, got, ts}
+    let deleted = [];
+    let db = null;
+    const DEL_KEY = 'msc2027-shop-deleted';
+    try { deleted = JSON.parse(localStorage.getItem(DEL_KEY) || '[]'); } catch (e) {}
+    function openDB() {
+      return new Promise(res => { try { const r = indexedDB.open('msc2027-shop', 1); r.onupgradeneeded = () => r.result.createObjectStore('items', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } });
+    }
+    function tx(mode, fn) { return new Promise(res => { if (!db) return res(null); try { const t = db.transaction('items', mode); fn(t.objectStore('items')); t.oncomplete = () => res(true); t.onerror = () => res(null); } catch (e) { res(null); } }); }
+    const put = (it) => tx('readwrite', st => st.put(it));
+    const del = (id) => tx('readwrite', st => st.delete(id));
+    function all() { return new Promise(res => { if (!db) return res([]); try { const r = db.transaction('items').objectStore('items').getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); } catch (e) { res([]); } }); }
+    window.__shopData = () => ({ items });
+
+    function resize(file, max, q) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), img = new Image();
+        img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); resolve(cv.toDataURL('image/jpeg', q)); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('無法讀取這張圖片')); };
+        img.src = url;
+      });
+    }
+    const picker = document.createElement('input'); picker.type = 'file'; picker.accept = 'image/*'; picker.style.display = 'none'; document.body.appendChild(picker);
+    let pickFor = null;   // 'new' | 'member'
+    let newPhoto = null;
+    picker.addEventListener('change', async () => {
+      const f = picker.files && picker.files[0]; picker.value = '';
+      if (!f) return;
+      try {
+        if (pickFor === 'member') {
+          const data = await resize(f, 1400, 0.9);   // 條碼要清楚
+          items = items.filter(x => !(x.store === cur.id && x.kind === 'member'));
+          const it = { id: 'm-' + cur.id, store: cur.id, kind: 'member', photo: data, ts: Date.now() };
+          deleted = deleted.filter(d => d !== it.id); saveDel();
+          items.push(it); await put(it); renderStore(); toast('會員條碼已存好 ✓');
+        } else {
+          newPhoto = await resize(f, 700, 0.75);
+          document.getElementById('shopPick').innerHTML = `<img src="${newPhoto}" alt="" />`;
+        }
+      } catch (e) { toast(e.message || '照片加入失敗'); }
+    });
+    const saveDel = () => { try { localStorage.setItem(DEL_KEY, JSON.stringify(deleted)); } catch (e) {} };
+
+    // ---- 畫面 ----
+    let filter = 'all', cur = null;
+    const $ = (id) => document.getElementById(id);
+    function renderHome() {
+      const list = items.filter(x => x.kind === 'item');
+      const got = list.filter(x => x.got).length;
+      const twd = list.reduce((a, x) => a + (x.price ? toTWD(x.price, x.cur) : 0), 0);
+      $('shopSum').innerHTML = `<div><small>想買</small><b>${list.length} 樣</b></div><div><small>買到了</small><b>${got} 樣</b></div><div><small>預估合計</small><b>NT$${Math.round(twd).toLocaleString('en-US')}</b></div>`;
+      $('shopGrid').innerHTML = STORES.filter(st => filter === 'all' || st.c === filter).map(st => {
+        const n = list.filter(x => x.store === st.id).length;
+        const hasMember = items.some(x => x.store === st.id && x.kind === 'member');
+        return `<button type="button" class="shop-card${st.c === 'kr' ? ' kr' : ''}" data-store="${st.id}"><b>${st.c === 'jp' ? '🇯🇵' : '🇰🇷'} ${esc(st.name)}</b><small>${esc(st.sub)}</small>${n ? `<span class="cnt">清單 ${n} 樣</span>` : ''}${hasMember ? ' <span class="cnt" style="background:#e0e7ff;color:#3730a3;">會員條碼 ✓</span>' : ''}</button>`;
+      }).join('');
+    }
+    function renderStore() {
+      const st = cur;
+      $('shopTitle').textContent = (st.c === 'jp' ? '🇯🇵 ' : '🇰🇷 ') + st.name;
+      $('shopWhere').textContent = st.where;
+      $('shopLinks').innerHTML = `<a class="gmap-btn" href="${window.gmapUrl(st.map)}" target="_blank" rel="noopener">📍 Google 地圖</a><button type="button" class="gmap-btn" data-goto-tab="${st.tab}">🗺️ 看港口分頁</button>`;
+      $('shopRec').innerHTML = st.rec().map(([n, d]) => `<div class="buy-item"><strong>• ${esc(n)}</strong><br/><span style="color:#334155;font-size:0.88rem;">${esc(d)}</span></div>`).join('') || '<p class="tip-hint">這家店沒有推薦清單，可以在下面自己新增。</p>';
+      $('shopMemberWrap').style.display = st.member ? '' : 'none';
+      const m = items.find(x => x.store === st.id && x.kind === 'member');
+      $('shopMember').innerHTML = m
+        ? `<img class="shop-member-img" src="${m.photo}" alt="會員條碼" data-member-show="1" /><div class="btn-row"><button type="button" class="big-btn" data-member-show="1">🔍 放大給店員掃</button><button type="button" class="big-btn light" data-member-up="1">換一張</button><button type="button" class="big-btn light" data-member-del="1">刪除</button></div>`
+        : `<div class="btn-row" style="margin-top:0;"><button type="button" class="big-btn light" data-member-up="1">📷 上傳會員條碼截圖</button></div>`;
+      $('shopCur').value = st.c === 'jp' ? 'JPY' : 'KRW';
+      renderList();
+    }
+    function renderList() {
+      const list = items.filter(x => x.kind === 'item' && x.store === cur.id).sort((a, b) => (a.got - b.got) || (a.ts - b.ts));
+      $('shopList').innerHTML = list.map(x => `<div class="shop-item${x.got ? ' got' : ''}">
+          ${x.photo ? `<img src="${x.photo}" alt="" data-shop-zoom="${x.id}" />` : '<div class="noimg">🛍️</div>'}
+          <div class="info"><b>${esc(x.name)}</b>${x.price ? `<span class="pr">${money(x.price, x.cur)}　≈ NT$${Math.round(toTWD(x.price, x.cur)).toLocaleString('en-US')}</span>` : ''}${x.note ? `<span>${esc(x.note)}</span>` : ''}</div>
+          <div class="acts"><button type="button" class="got-btn" data-shop-got="${x.id}">${x.got ? '↩︎ 還沒買' : '✓ 買到了'}</button><button type="button" class="del-btn" data-shop-del="${x.id}">✕</button></div>
+        </div>`).join('') || '<p class="tip-hint" style="margin-top:8px;">還沒有東西，查到想買的就加進來吧。</p>';
+    }
+    function preview() {
+      const v = parseFloat($('shopPrice').value);
+      $('shopPreview').textContent = v ? `≈ NT$${Math.round(toTWD(v, $('shopCur').value)).toLocaleString('en-US')}` : '';
+    }
+    function openStore(id) {
+      cur = STORES.find(x => x.id === id); if (!cur) return;
+      newPhoto = null; $('shopPick').innerHTML = '📷<span>加照片</span>';
+      $('shopName').value = ''; $('shopPrice').value = ''; $('shopNote').value = ''; preview();
+      $('shopHome').style.display = 'none'; $('shopStore').style.display = '';
+      renderStore(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function back() { cur = null; $('shopStore').style.display = 'none'; $('shopHome').style.display = ''; renderHome(); }
+
+    $('shopFilter').addEventListener('click', e => {
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      filter = b.dataset.f; $('shopFilter').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderHome();
+    });
+    $('shopGrid').addEventListener('click', e => { const b = e.target.closest('[data-store]'); if (b) openStore(b.dataset.store); });
+    $('shopBack').addEventListener('click', back);
+    $('shopPick').addEventListener('click', () => { pickFor = 'new'; picker.click(); });
+    ['shopPrice', 'shopCur'].forEach(id => $(id).addEventListener('input', preview));
+    $('shopAdd').addEventListener('click', async () => {
+      const name = $('shopName').value.trim();
+      if (!name && !newPhoto) { toast('請輸入品名或加一張照片'); $('shopName').focus(); return; }
+      const it = { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), store: cur.id, kind: 'item',
+        name: name || '（未命名）', price: parseFloat($('shopPrice').value) || 0, cur: $('shopCur').value, note: $('shopNote').value.trim(), photo: newPhoto, got: false, ts: Date.now() };
+      items.push(it); await put(it);
+      newPhoto = null; $('shopPick').innerHTML = '📷<span>加照片</span>'; $('shopName').value = ''; $('shopPrice').value = ''; $('shopNote').value = ''; preview();
+      renderList(); toast('加到清單了 ✓');
+    });
+    $('shopStore').addEventListener('click', async e => {
+      const t = e.target;
+      const go = t.closest('[data-goto-tab]');
+      if (go) { const btn = document.querySelector(`#tabNav button[data-target="${go.dataset.gotoTab}"]`); if (btn) btn.click(); return; }
+      if (t.closest('[data-member-up]')) { pickFor = 'member'; picker.click(); return; }
+      if (t.closest('[data-member-del]')) {
+        if (!confirm('確定刪除這張會員條碼？')) return;
+        const m = items.find(x => x.store === cur.id && x.kind === 'member');
+        if (m) { items = items.filter(x => x !== m); deleted.push(m.id); saveDel(); await del(m.id); }
+        renderStore(); return;
+      }
+      if (t.closest('[data-member-show]')) {
+        const m = items.find(x => x.store === cur.id && x.kind === 'member');
+        if (m) showDriverFullscreen('💳 ' + cur.name + ' 會員條碼', `<img src="${m.photo}" alt="" style="width:100%;max-height:60vh;object-fit:contain;background:#fff;" />`, '請把螢幕亮度調到最亮', '會員條碼', null, '請掃描會員條碼');
+        return;
+      }
+      const z = t.closest('[data-shop-zoom]');
+      if (z) { const x = items.find(i => i.id === z.dataset.shopZoom); if (x) showDriverFullscreen('🛍️ ' + cur.name, `<img src="${x.photo}" alt="" style="width:100%;max-height:55vh;object-fit:contain;" />`, x.price ? money(x.price, x.cur) : '', esc(x.name) + '（請問有這個嗎？｜これはありますか？｜이거 있어요?）', null, '請給店員看'); return; }
+      const g = t.closest('[data-shop-got]');
+      if (g) { const x = items.find(i => i.id === g.dataset.shopGot); if (x) { x.got = !x.got; await put(x); renderList(); } return; }
+      const d = t.closest('[data-shop-del]');
+      if (d) { if (!confirm('確定從清單刪除？')) return; items = items.filter(i => i.id !== d.dataset.shopDel); deleted.push(d.dataset.shopDel); saveDel(); await del(d.dataset.shopDel); renderList(); }
+    });
+    document.querySelector('#tabNav button[data-target="tab-shop"]').addEventListener('click', () => { if (!cur) renderHome(); });
+
+    (async function init() {
+      db = await openDB();
+      const stored = await all();
+      const map = new Map(stored.map(x => [x.id, x]));
+      let emb = {}; try { emb = JSON.parse(document.getElementById('embedded-shop').textContent || '{}'); } catch (e) {}
+      for (const x of (emb.items || [])) if (!map.has(x.id) && !deleted.includes(x.id)) { map.set(x.id, x); await put(x); }
+      items = [...map.values()];
+      renderHome();
+    })();
   })();
 </script>
 
