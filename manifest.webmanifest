@@ -1,0 +1,16 @@
+{
+  "name": "MSC 榮耀號 鹿兒島・濟州 旅遊攻略",
+  "short_name": "郵輪攻略",
+  "description": "2027/03/14 基隆出發 MSC 榮耀號 6 日行程攻略，沒網路也能看。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2744",
+  "theme_color": "#0f2744",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
