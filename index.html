@@ -874,6 +874,16 @@
   .shop-item .got-btn { background: #dcfce7; color: #166534; }
   .shop-item .del-btn { background: #fee2e2; color: #b91c1c; }
 
+  .rec-item { display: flex; gap: 10px; align-items: flex-start; }
+  .rec-txt { flex: 1; min-width: 0; }
+  .rec-add { flex: 0 0 72px; height: 72px; border: 2px dashed #94a3b8; border-radius: 10px; background: #fff; font-size: 1.3rem; color: #475569; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .rec-add span { font-size: 0.72rem; font-weight: 700; }
+  .rec-ph { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 1.5px solid var(--border); }
+  .rec-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .rec-acts button { border: none; border-radius: 8px; padding: 6px 10px; font-weight: 800; font-size: 0.8rem; cursor: pointer; background: #e0f2fe; color: #075985; }
+  .rec-acts button:first-child { background: var(--navy); color: #fff; }
+  .rec-acts button:last-child { background: #fee2e2; color: #b91c1c; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -1613,6 +1623,7 @@
       <div class="btn-row" id="shopLinks" style="margin:0 0 6px;"></div>
 
       <h3>⭐ 推薦商品</h3>
+      <p class="tip-hint" style="margin:0 0 6px;">可以在每樣商品旁邊加自己拍的或截圖的照片，到店裡按「🔍 給店員看」就會放大，並顯示當地語言的「請問有這個嗎？」。</p>
       <div class="buy-grid" id="shopRec"></div>
 
       <div id="shopMemberWrap">
@@ -3768,7 +3779,14 @@
       const f = picker.files && picker.files[0]; picker.value = '';
       if (!f) return;
       try {
-        if (pickFor === 'member') {
+        if (typeof pickFor === 'string' && pickFor.startsWith('rec:')) {
+          const data = await resize(f, 900, 0.8);
+          const id = 'r-' + cur.id + '-' + pickFor.slice(4);
+          items = items.filter(x => x.id !== id);
+          const it = { id, store: cur.id, kind: 'rec', photo: data, ts: Date.now() };
+          deleted = deleted.filter(d => d !== id); saveDel();
+          items.push(it); await put(it); renderStore(); toast('照片加好了 ✓');
+        } else if (pickFor === 'member') {
           const data = await resize(f, 1400, 0.9);   // 條碼要清楚
           items = items.filter(x => !(x.store === cur.id && x.kind === 'member'));
           const it = { id: 'm-' + cur.id, store: cur.id, kind: 'member', photo: data, ts: Date.now() };
@@ -3801,7 +3819,14 @@
       $('shopTitle').textContent = (st.c === 'jp' ? '🇯🇵 ' : '🇰🇷 ') + st.name;
       $('shopWhere').textContent = st.where;
       $('shopLinks').innerHTML = `<a class="gmap-btn" href="${window.gmapUrl(st.map)}" target="_blank" rel="noopener">📍 Google 地圖</a><button type="button" class="gmap-btn" data-goto-tab="${st.tab}">🗺️ 看港口分頁</button>`;
-      $('shopRec').innerHTML = st.rec().map(([n, d]) => `<div class="buy-item"><strong>• ${esc(n)}</strong><br/><span style="color:#334155;font-size:0.88rem;">${esc(d)}</span></div>`).join('') || '<p class="tip-hint">這家店沒有推薦清單，可以在下面自己新增。</p>';
+      $('shopRec').innerHTML = st.rec().map(([n, d], i) => {
+        const ph = items.find(x => x.id === 'r-' + st.id + '-' + i);
+        return `<div class="buy-item rec-item">
+          ${ph ? `<img class="rec-ph" src="${ph.photo}" alt="" data-rec-show="${i}" />` : `<button type="button" class="rec-add" data-rec-up="${i}">📷<span>加照片</span></button>`}
+          <div class="rec-txt"><strong>• ${esc(n)}</strong><br/><span style="color:#334155;font-size:0.88rem;">${esc(d)}</span>
+          ${ph ? `<div class="rec-acts"><button type="button" data-rec-show="${i}">🔍 給店員看</button><button type="button" data-rec-up="${i}">換照片</button><button type="button" data-rec-del="${i}">刪除照片</button></div>` : ''}</div>
+        </div>`;
+      }).join('') || '<p class="tip-hint">這家店沒有推薦清單，可以在下面自己新增。</p>';
       $('shopMemberWrap').style.display = st.member ? '' : 'none';
       const m = items.find(x => x.store === st.id && x.kind === 'member');
       $('shopMember').innerHTML = m
@@ -3853,6 +3878,20 @@
       const go = t.closest('[data-goto-tab]');
       if (go) { const btn = document.querySelector(`#tabNav button[data-target="${go.dataset.gotoTab}"]`); if (btn) btn.click(); return; }
       if (t.closest('[data-member-up]')) { pickFor = 'member'; picker.click(); return; }
+      const ru = t.closest('[data-rec-up]');
+      if (ru) { pickFor = 'rec:' + ru.dataset.recUp; picker.click(); return; }
+      const rd = t.closest('[data-rec-del]');
+      if (rd) {
+        if (!confirm('確定刪除這張照片？')) return;
+        const id = 'r-' + cur.id + '-' + rd.dataset.recDel;
+        items = items.filter(x => x.id !== id); deleted.push(id); saveDel(); await del(id); renderStore(); return;
+      }
+      const rs = t.closest('[data-rec-show]');
+      if (rs) {
+        const i = +rs.dataset.recShow, x = items.find(k => k.id === 'r-' + cur.id + '-' + i), nm = (cur.rec()[i] || [''])[0];
+        if (x) showDriverFullscreen('🛍️ ' + cur.name, `<img src="${x.photo}" alt="" style="width:100%;max-height:55vh;object-fit:contain;" />`, cur.c === 'jp' ? 'これはありますか？' : '이거 있어요?', esc(nm) + '（請問有這個嗎？）', null, '請給店員看');
+        return;
+      }
       if (t.closest('[data-member-del]')) {
         if (!confirm('確定刪除這張會員條碼？')) return;
         const m = items.find(x => x.store === cur.id && x.kind === 'member');
