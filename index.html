@@ -892,6 +892,14 @@
   .size-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .size-btns button { border: 1.5px solid #f9a8d4; background: #fff; color: #9d174d; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
 
+  .outlet-stop { margin-top: 12px; background: #fdf2f8; border: 2px solid #f9a8d4; border-radius: 14px; padding: 12px; }
+  .outlet-stop .os-head { font-weight: 900; font-size: 1.05rem; color: #9d174d; }
+  .outlet-stop p { margin: 6px 0; font-size: 0.92rem; line-height: 1.6; }
+  .outlet-stop .os-item { background: #fff; border-radius: 10px; padding: 9px 10px; margin-top: 8px; font-size: 0.92rem; line-height: 1.55; }
+  .outlet-stop .os-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .outlet-stop .os-btns button { border: none; border-radius: 999px; padding: 7px 12px; background: #db2777; color: #fff; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+  .outlet-stop .os-note { color: var(--muted); font-size: 0.82rem; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -1410,6 +1418,13 @@
           </div>
         </div>
       </div>
+      <div class="outlet-stop">
+        <div class="os-head">🏷️ 運動服加碼站｜回船前順路</div>
+        <p class="os-time">建議 <b>14:00～15:30</b>：逛完市區後回港途中下車，兩家都在港口這一側，買完到碼頭約 10 分鐘。</p>
+        <div class="os-item"><b>Sports Depo 與次郎店</b>（日本最大級運動用品店，10:00～21:00）<br/>Nike、adidas、TIGORA 自有品牌，找「セール」特價牌找過季款。<div class="os-btns"><button type="button" data-open-shop="sportsdepo">🛍️ 看推薦＆尺寸用語</button><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=スポーツデポ%20フレスポジャングルパーク店" target="_blank" rel="noopener">📍 Google 地圖</a></div></div>
+        <div class="os-item"><b>AEON MALL KAGOSHIMA BAY</b>（約 180 家店，10:00～21:00）<br/>服飾、無印良品、超市伴手禮一次逛完。<div class="os-btns"><button type="button" data-open-shop="aeonbay">🛍️ 看推薦＆尺寸用語</button><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=イオンモールKAGOSHIMA%20BAY" target="_blank" rel="noopener">📍 Google 地圖</a></div></div>
+        <p class="os-note">鹿兒島市區沒有 outlet 商場，這兩家是最順路的替代。</p>
+      </div>
     </div>
   </section>
 
@@ -1500,6 +1515,12 @@
             <span class="more-link">🛍️ 點擊查看樂天超市必買零食清單</span>
           </div>
         </div>
+      </div>
+      <div class="outlet-stop">
+        <div class="os-head">🏷️ 運動服｜停北港時這樣買</div>
+        <p class="os-time">Outlet 在南邊安德面，從北港單程約 1 小時，不建議。改在新濟州逛：</p>
+        <div class="os-item"><b>Sports Meca 新濟州店</b>（多品牌運動用品店，10:00～22:00，可退稅）<br/>Nike、adidas、New Balance 一次比較。<div class="os-btns"><button type="button" data-open-shop="sportsmeca">🛍️ 看推薦＆尺寸用語</button><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=스포츠메카%20신제주점" target="_blank" rel="noopener">📍 Google 地圖</a></div></div>
+        <p class="os-note">同區還有 Nike 新濟州店（10:00～21:30）。可以和樂天超市排在一起，都在新濟州。</p>
       </div>
     </div>
   </section>
@@ -1592,6 +1613,11 @@
           </div>
         </div>
       </div>
+      <div class="outlet-stop">
+        <div class="os-head">🏷️ Outlet｜過季運動服</div>
+        <div class="os-item"><b>新世界賽門 濟州名牌 Outlet</b>（安德面，10:30～21:00）<br/>The North Face、Arc'teryx、Snow Peak、Andar 運動服都是過季價；名單上沒有 Nike、adidas。<div class="os-btns"><button type="button" data-open-shop="jejuoutlet">🛍️ 看推薦＆尺寸用語</button><a class="gmap-btn" href="https://www.google.com/maps/search/?api=1&query=신세계사이먼%20제주%20프리미엄%20아울렛" target="_blank" rel="noopener">📍 Google 地圖</a></div></div>
+        <p class="os-time">🚕 江汀港 → Outlet 計程車約 25 分鐘。<br/>・<b>如果 10:00 靠港</b>：上岸先去 Outlet（逛約 2 小時），再回西歸浦逛 emart、偶來市場。<br/>・<b>如果 14:00 才靠港</b>：時間只夠 Outlet ＋ 一個地方，建議 Outlet 後直接去偶來市場，再回船。</p>
+      </div>
     </div>
   </section>
   <!-- ================= TAB 6: 給司機看(日/韓) ================= -->
@@ -1624,7 +1650,7 @@
       <div class="outlet-plan" id="outletPlan">
         <b>🏷️ 想買過季運動上衣、長褲，怎麼排？</b>
         <p><span class="op-flag">🇯🇵 鹿兒島</span>市區沒有 outlet 商場（最近的在佐賀，單程 2 個半小時，來不及）。改去港口旁邊的 <b>Sports Depo</b>（日本最大級運動用品店）和 <b>AEON MALL</b>。兩家都在港口這一側，排在下午 <b>14:00～15:30 回船前</b>最順，買完 10 分鐘就到碼頭，提著袋子也不用走遠。</p>
-        <p><span class="op-flag">🇰🇷 濟州</span>如果停南邊<b>江汀港</b>：上午先去 <b>新世界 Outlet</b>（10:30 開門，計程車約 25 分鐘），逛 2 小時再去西歸浦。如果停北邊<b>濟州港</b>：Outlet 單程 1 小時，比較建議去新濟州的 <b>Sports Meca</b>。停靠碼頭還在等山富確認。</p>
+        <p><span class="op-flag">🇰🇷 濟州</span>如果停南邊<b>江汀港</b>：先去 <b>新世界 Outlet</b>（10:30 開門，計程車約 25 分鐘），逛 2 小時再去西歸浦；如果下午 2 點才靠港，就 Outlet 加一個地方。如果停北邊<b>濟州港</b>：Outlet 單程 1 小時，比較建議去新濟州的 <b>Sports Meca</b>。停靠碼頭還在等山富確認。</p>
         <p class="op-small">挑衣服時可以按店家裡的「💬 尺寸用語」給店員看。</p>
       </div>
       <div class="shop-grid" id="shopGrid"></div>
@@ -3887,6 +3913,8 @@
       $('shopHome').style.display = 'none'; $('shopStore').style.display = '';
       renderStore(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.__openShopStore = (id) => { const b = document.querySelector('#tabNav button[data-target="tab-shop"]'); if (b) b.click(); openStore(id); };
+    document.addEventListener('click', e => { const b = e.target.closest('[data-open-shop]'); if (b) window.__openShopStore(b.dataset.openShop); });
     function back() { cur = null; $('shopStore').style.display = 'none'; $('shopHome').style.display = ''; renderHome(); }
 
     $('shopFilter').addEventListener('click', e => {
