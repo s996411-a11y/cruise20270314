@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <meta name="theme-color" content="#0f2744" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" href="icon-192.png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest?v=2" />
+<link rel="icon" href="icon-v2-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="郵輪攻略" />
 <title>MSC 榮耀號 2027/03/14 基隆出發｜鹿兒島・濟州 6 日旅遊攻略</title>
@@ -884,6 +884,14 @@
   .rec-acts button:first-child { background: var(--navy); color: #fff; }
   .rec-acts button:last-child { background: #fee2e2; color: #b91c1c; }
 
+  .shop-card.outlet { border-top-color: #db2777; background: #fff7fb; }
+  .outlet-plan { background: #fdf2f8; border: 1.5px solid #f9a8d4; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; display: none; }
+  .outlet-plan p { margin: 6px 0 0; font-size: 0.92rem; line-height: 1.6; }
+  .outlet-plan .op-flag { display: inline-block; background: #fff; border-radius: 999px; padding: 1px 8px; margin-right: 4px; font-weight: 800; font-size: 0.82rem; }
+  .outlet-plan .op-small { color: var(--muted); font-size: 0.82rem; }
+  .size-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .size-btns button { border: 1.5px solid #f9a8d4; background: #fff; color: #9d174d; border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+
   /* ===== v8：Google 地圖按鈕 ===== */
   .gmap-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -1611,6 +1619,13 @@
         <button type="button" class="on" data-f="all">全部</button>
         <button type="button" data-f="jp">🇯🇵 鹿兒島</button>
         <button type="button" data-f="kr">🇰🇷 濟州</button>
+        <button type="button" data-f="outlet">🏷️ Outlet・運動服</button>
+      </div>
+      <div class="outlet-plan" id="outletPlan">
+        <b>🏷️ 想買過季運動上衣、長褲，怎麼排？</b>
+        <p><span class="op-flag">🇯🇵 鹿兒島</span>市區沒有 outlet 商場（最近的在佐賀，單程 2 個半小時，來不及）。改去港口旁邊的 <b>Sports Depo</b>（日本最大級運動用品店）和 <b>AEON MALL</b>。兩家都在港口這一側，排在下午 <b>14:00～15:30 回船前</b>最順，買完 10 分鐘就到碼頭，提著袋子也不用走遠。</p>
+        <p><span class="op-flag">🇰🇷 濟州</span>如果停南邊<b>江汀港</b>：上午先去 <b>新世界 Outlet</b>（10:30 開門，計程車約 25 分鐘），逛 2 小時再去西歸浦。如果停北邊<b>濟州港</b>：Outlet 單程 1 小時，比較建議去新濟州的 <b>Sports Meca</b>。停靠碼頭還在等山富確認。</p>
+        <p class="op-small">挑衣服時可以按店家裡的「💬 尺寸用語」給店員看。</p>
       </div>
       <div class="shop-grid" id="shopGrid"></div>
       <p class="tip-hint">推薦商品是常見的人氣品項，價格與庫存以現場為準。自己新增的商品、照片和會員條碼只存在這支手機；按「下載含照片的離線版」時會一起存進檔案。</p>
@@ -1622,6 +1637,10 @@
       <div class="tip-hint" id="shopWhere" style="margin:0 0 8px;"></div>
       <div class="btn-row" id="shopLinks" style="margin:0 0 6px;"></div>
 
+      <div id="sizeWrap" style="display:none;">
+        <h3>💬 尺寸用語（點一下放大給店員看）</h3>
+        <div class="size-btns" id="sizeBtns"></div>
+      </div>
       <h3>⭐ 推薦商品</h3>
       <p class="tip-hint" style="margin:0 0 6px;">可以在每樣商品旁邊加自己拍的或截圖的照片，到店裡按「🔍 給店員看」就會放大，並顯示當地語言的「請問有這個嗎？」。</p>
       <div class="buy-grid" id="shopRec"></div>
@@ -3737,13 +3756,25 @@
         rec: () => [['保養與防曬', '日系防曬乳、化妝水、乳液、面膜。'], ['貼布與日用品', '足部舒緩貼布、暖暖包、眼罩。'], ['藥品提醒', '日本藥品帶回台灣有種類與數量限制，購買前請先確認關務署規定。']] },
       { id: 'amu', c: 'jp', name: 'AMU PLAZA（鹿兒島中央站）', sub: 'UNIQLO・無印・車站伴手禮', member: true, where: '和 JR 鹿兒島中央站相連的百貨。', rec: () => fromSpot('kagoshima', 2), map: 'アミュプラザ鹿児島', tab: 'tab-kagoshima' },
       { id: 'senganen', c: 'jp', name: '仙巖園', sub: '兩棒餅・薩摩切子', where: '可眺望櫻島的庭園，園內有茶屋和精品店。', rec: () => fromSpot('kagoshima', 3), map: '仙巌園 鹿児島', tab: 'tab-kagoshima' },
+      { id: 'sportsdepo', c: 'jp', tag: 'outlet', name: 'Sports Depo 與次郎（Frespo Jungle Park）', sub: '大型運動用品店・運動上衣長褲', where: '日本最大級的運動用品店，在港口和市區中間的與次郎，離碼頭計程車約 10 分鐘。營業 10:00～21:00。適合排在回船前最後一站。', map: 'スポーツデポ フレスポジャングルパーク店', tab: 'tab-kagoshima',
+        rec: () => [['運動上衣、運動長褲', 'Nike、adidas、The North Face、Puma、Under Armour 等品牌都有。可以先找「セール」（特價）或「値下げ」（降價）的牌子和推車區，過季款通常在那裡。'], ['店家自有品牌 TIGORA', 'Sports Depo 自己的品牌，價格比大品牌便宜很多，排汗衫、運動褲款式多，長輩日常穿很合適。'], ['尺寸提醒', '日本尺寸普遍比台灣小，平常穿 L 的可以試 XL；褲長也可能偏短，最好現場試穿。'], ['免稅', '同一天同一家店買滿 ¥5,000（未稅）可以免稅，結帳時出示護照。']] },
+      { id: 'aeonbay', c: 'jp', tag: 'outlet', name: 'AEON MALL KAGOSHIMA BAY', sub: '大型購物中心・服飾', member: true, where: '在東開町，離碼頭很近（計程車約 5～10 分鐘），有約 180 家店。專門店街 10:00～21:00。和 Sports Depo 都在港口這一側，可以一起逛。', map: 'イオンモールKAGOSHIMA BAY', tab: 'tab-kagoshima',
+        rec: () => [['服飾、運動休閒服', '店多、一次逛完，AEON 自己的服飾賣場也有平價運動休閒服。'], ['無印良品（2F）', '有免稅，也有運動風的吸濕快乾上衣和長褲。'], ['超市伴手禮', '1F 是 AEON 超市，零食伴手禮價格比觀光區便宜。']] },
       { id: 'oliveyoung', c: 'kr', name: 'Olive Young', sub: '韓國美妝保養', member: true, where: '濟州市（東門市場、蓮洞）和西歸浦（偶來市場附近）都有。滿 ₩15,000 可當場退稅。', rec: () => fromSpot('jejun', 2), map: '올리브영 제주', tab: 'tab-jeju-n' },
       { id: 'lotte', c: 'kr', name: '樂天超市＋4F 無印', sub: '零食・泡麵・海苔', member: true, where: '新濟州蓮洞，北港出發較近。', rec: () => fromSpot('jejun', 4), map: '롯데마트 제주점', tab: 'tab-jeju-n' },
       { id: 'emart', c: 'kr', name: 'emart 西歸浦店', sub: '零食・泡麵・日用品', member: true, where: '離南港（江汀）最近的大型超市。', rec: () => fromSpot('jejus', 1), map: '이마트 서귀포점', tab: 'tab-jeju-s' },
       { id: 'uniqlo', c: 'kr', name: 'UNIQLO 濟州', sub: '服飾・濟州限定 UT', member: true, where: '濟州市區，二徒店、道南店。', rec: () => fromSpot('jejun', 3), map: '유니클로 제주', tab: 'tab-jeju-n' },
       { id: 'dongmun', c: 'kr', name: '東門市場', sub: '橘子點心・小吃', where: '濟州市最大的傳統市場，小吃攤多半收現金。', rec: () => fromSpot('jejun', 1), map: '제주동문시장', tab: 'tab-jeju-n' },
-      { id: 'olle', c: 'kr', name: '西歸浦每日偶來市場', sub: '橘子伴手禮・小吃', where: '西歸浦市中心的室內市場，建議排最後一站。', rec: () => fromSpot('jejus', 3), map: '서귀포매일올레시장', tab: 'tab-jeju-s' }
+      { id: 'olle', c: 'kr', name: '西歸浦每日偶來市場', sub: '橘子伴手禮・小吃', where: '西歸浦市中心的室內市場，建議排最後一站。', rec: () => fromSpot('jejus', 3), map: '서귀포매일올레시장', tab: 'tab-jeju-s' },
+      { id: 'jejuoutlet', c: 'kr', tag: 'outlet', name: '新世界賽門 濟州名牌 Outlet', sub: 'Outlet・戶外運動品牌', where: '在西歸浦安德面（神話世界旁），營業 10:30～21:00，春節、中秋當天公休。如果船停南邊江汀港，計程車約 25 分鐘；如果停北邊濟州港，單程約 1 小時。', map: '신세계사이먼 제주 프리미엄 아울렛', tab: 'tab-jeju-s',
+        rec: () => [['運動休閒上衣、長褲', '有 The North Face、Arc\'teryx、Snow Peak、BILLABONG，還有韓國運動服品牌 Andar（瑜珈褲、運動上衣），都是過季折扣價。'], ['品牌名單要注意', '2026/11 的店家名單上沒有 Nike、adidas。想買這兩個牌子，改去「Sports Meca 新濟州店」或 Nike 店。'], ['尺寸與退稅', '韓國尺寸和台灣差不多，但寫法不同（95＝M、100＝L、105＝XL）。單店滿 ₩15,000 可以退稅，結帳時出示護照。']] },
+      { id: 'sportsmeca', c: 'kr', tag: 'outlet', name: 'Sports Meca 新濟州店', sub: '多品牌運動用品店', where: '在新濟州（連洞附近），營業 10:00～22:00，可以退稅。離北邊濟州港比較近；同區也有 Nike 新濟州店（10:00～21:30）。', map: '스포츠메카 신제주점', tab: 'tab-jeju-n',
+        rec: () => [['多品牌一次比較', 'Nike、adidas、New Balance 等品牌的運動服、運動鞋都在同一家店，方便比價。'], ['尺寸寫法', '95＝M、100＝L、105＝XL。']] }
     ];
+    const SIZE = {
+      jp: [['可以試穿嗎？', '試着してもいいですか？'], ['有大一號的嗎？', 'もう一つ大きいサイズはありますか？'], ['有小一號的嗎？', 'もう一つ小さいサイズはありますか？'], ['特價品在哪裡？', 'セール品はどこですか？'], ['有長一點的褲子嗎？', 'もう少し丈の長いパンツはありますか？'], ['我要免稅', '免税でお願いします。']],
+      kr: [['可以試穿嗎？', '입어 봐도 돼요?'], ['有大一號的嗎？', '한 사이즈 큰 거 있어요?'], ['有小一號的嗎？', '한 사이즈 작은 거 있어요?'], ['特價品在哪裡？', '할인 상품은 어디에 있어요?'], ['有長一點的褲子嗎？', '기장이 더 긴 바지 있어요?'], ['我要退稅', '택스 리펀 해 주세요.']]
+    };
     const SYM = { JPY: '¥', KRW: '₩', TWD: 'NT$', USD: 'US$' };
     const rates = () => { try { return window.__liveData().fx.rates; } catch (e) { return { USD: 1, TWD: 32, JPY: 158, KRW: 1430 }; } };
     const toTWD = (v, c) => { const r = rates(); return v / r[c] * r.TWD; };
@@ -3808,10 +3839,10 @@
       const got = list.filter(x => x.got).length;
       const twd = list.reduce((a, x) => a + (x.price ? toTWD(x.price, x.cur) : 0), 0);
       $('shopSum').innerHTML = `<div><small>想買</small><b>${list.length} 樣</b></div><div><small>買到了</small><b>${got} 樣</b></div><div><small>預估合計</small><b>NT$${Math.round(twd).toLocaleString('en-US')}</b></div>`;
-      $('shopGrid').innerHTML = STORES.filter(st => filter === 'all' || st.c === filter).map(st => {
+      $('shopGrid').innerHTML = STORES.filter(st => filter === 'all' || st.c === filter || (filter === 'outlet' && st.tag === 'outlet')).map(st => {
         const n = list.filter(x => x.store === st.id).length;
         const hasMember = items.some(x => x.store === st.id && x.kind === 'member');
-        return `<button type="button" class="shop-card${st.c === 'kr' ? ' kr' : ''}" data-store="${st.id}"><b>${st.c === 'jp' ? '🇯🇵' : '🇰🇷'} ${esc(st.name)}</b><small>${esc(st.sub)}</small>${n ? `<span class="cnt">清單 ${n} 樣</span>` : ''}${hasMember ? ' <span class="cnt" style="background:#e0e7ff;color:#3730a3;">會員條碼 ✓</span>' : ''}</button>`;
+        return `<button type="button" class="shop-card${st.c === 'kr' ? ' kr' : ''}${st.tag === 'outlet' ? ' outlet' : ''}" data-store="${st.id}"><b>${st.c === 'jp' ? '🇯🇵' : '🇰🇷'} ${esc(st.name)}</b>${st.tag === 'outlet' ? '<span class="cnt" style="background:#fce7f3;color:#9d174d;">🏷️ 運動服</span> ' : ''}<small>${esc(st.sub)}</small>${n ? `<span class="cnt">清單 ${n} 樣</span>` : ''}${hasMember ? ' <span class="cnt" style="background:#e0e7ff;color:#3730a3;">會員條碼 ✓</span>' : ''}</button>`;
       }).join('');
     }
     function renderStore() {
@@ -3828,6 +3859,8 @@
         </div>`;
       }).join('') || '<p class="tip-hint">這家店沒有推薦清單，可以在下面自己新增。</p>';
       $('shopMemberWrap').style.display = st.member ? '' : 'none';
+      $('sizeWrap').style.display = st.tag === 'outlet' ? '' : 'none';
+      $('sizeBtns').innerHTML = (SIZE[st.c] || []).map((x, i) => `<button type="button" data-size="${i}">${esc(x[0])}</button>`).join('');
       const m = items.find(x => x.store === st.id && x.kind === 'member');
       $('shopMember').innerHTML = m
         ? `<img class="shop-member-img" src="${m.photo}" alt="會員條碼" data-member-show="1" /><div class="btn-row"><button type="button" class="big-btn" data-member-show="1">🔍 放大給店員掃</button><button type="button" class="big-btn light" data-member-up="1">換一張</button><button type="button" class="big-btn light" data-member-del="1">刪除</button></div>`
@@ -3858,7 +3891,7 @@
 
     $('shopFilter').addEventListener('click', e => {
       const b = e.target.closest('[data-f]'); if (!b) return;
-      filter = b.dataset.f; $('shopFilter').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderHome();
+      filter = b.dataset.f; $('shopFilter').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('outletPlan').style.display = filter === 'outlet' ? 'block' : 'none'; renderHome();
     });
     $('shopGrid').addEventListener('click', e => { const b = e.target.closest('[data-store]'); if (b) openStore(b.dataset.store); });
     $('shopBack').addEventListener('click', back);
@@ -3877,6 +3910,8 @@
       const t = e.target;
       const go = t.closest('[data-goto-tab]');
       if (go) { const btn = document.querySelector(`#tabNav button[data-target="${go.dataset.gotoTab}"]`); if (btn) btn.click(); return; }
+      const sz = t.closest('[data-size]');
+      if (sz) { const x = SIZE[cur.c][+sz.dataset.size]; showDriverFullscreen(cur.c === 'jp' ? '🇯🇵 日本語' : '🇰🇷 한국어', x[1], '', x[0], null, '請給店員看'); return; }
       if (t.closest('[data-member-up]')) { pickFor = 'member'; picker.click(); return; }
       const ru = t.closest('[data-rec-up]');
       if (ru) { pickFor = 'rec:' + ru.dataset.recUp; picker.click(); return; }
